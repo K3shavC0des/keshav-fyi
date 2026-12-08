@@ -241,3 +241,6 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 .coming-soon::before{left:50%;top:50%;transform:translate(-50%,-50%)}
 .coming-soon h1,.coming-soon .eyebrow,.coming-soon .soon-description{text-align:center;width:100%}
 .coming-soon .soon-home{align-self:center}
+
+/* Hide obsolete help markup if a browser mixes an older page with new styles. */
+.portfolio-nav .theme-help,#theme-help{display:none!important}
