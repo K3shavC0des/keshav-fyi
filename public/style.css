@@ -206,3 +206,10 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 .label-notes{--label-x:0px;--label-y:-110px;--label-z:-135px}
 .core .core-mark{position:relative;font-size:27px;letter-spacing:-1px;color:var(--ink)}
 .core-mark sup{position:absolute;top:-12px;right:-12px;color:var(--blue);font-size:10px;letter-spacing:0;white-space:nowrap}
+
+/* Header identity removed: keep just the navigation and slider in one row. */
+.portfolio-nav .in{justify-content:flex-end}
+@media(max-width:720px){.portfolio-nav .in{height:54px;min-height:54px;padding-top:0;padding-bottom:0}}
+
+.hero-copy .identity{margin-top:32px}
+@media(max-width:720px){body{padding-top:55px}html{scroll-padding-top:74px}}
