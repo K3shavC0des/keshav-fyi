@@ -245,8 +245,17 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 /* Hide obsolete help markup if a browser mixes an older page with new styles. */
 .portfolio-nav .theme-help,#theme-help{display:none!important}
 
-/* A quieter primary destination: compact and half-strength blue. */
-.orbit-scene a.orbit-label.label-portfolio{min-height:38px;padding:6px 12px;font-size:13.5px;font-weight:700;letter-spacing:.005em;background:color-mix(in srgb,var(--blue) 50%,var(--surface));color:var(--ink);border-color:color-mix(in srgb,var(--blue) 50%,var(--line));border-radius:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue),transparent 92.5%),0 4px 12px #0002;gap:6px}
-.orbit-scene a.orbit-label.label-portfolio::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0}
-.orbit-scene a.orbit-label.label-portfolio:hover{background:color-mix(in srgb,var(--blue) 50%,var(--surface));color:var(--ink);border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue),transparent 85%),0 5px 16px #0002}
-.orbit-scene a.orbit-label.label-portfolio:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+/* Shared gold accents: bright on dark surfaces, ochre on light surfaces. */
+:root{--gold-accent:#7a6000}
+:root[data-theme=dark]{--gold-accent:#ffd400}
+html[data-theme].is-theme-dragging{--gold-accent:color-mix(in srgb,#ffd400,#7a6000 var(--theme-blend))}
+/* Match the peer labels in scale; retain only a quiet primary accent. */
+.orbit-scene a.orbit-label.label-portfolio{min-height:36px;padding:5px 10px;font-size:13px;font-weight:600;letter-spacing:0;background:color-mix(in srgb,var(--blue) 18%,var(--surface));color:var(--ink);border-color:color-mix(in srgb,var(--gold-accent) 55%,var(--line));border-radius:6px;box-shadow:none;gap:0}
+.orbit-scene a.orbit-label.label-portfolio::before{display:none;content:none}
+.orbit-scene a.orbit-label.label-portfolio:hover{background:color-mix(in srgb,var(--gold-accent) 7%,var(--surface));color:var(--ink);border-color:var(--gold-accent);box-shadow:none}
+.orbit-scene a.orbit-label.label-portfolio:focus-visible{outline:2px solid var(--gold-accent);outline-offset:4px}
+/* A few restrained echoes of the portfolio's gold visual language. */
+.hero-copy .eyebrow::before{content:"";display:inline-block;width:24px;height:2px;margin-right:10px;vertical-align:middle;background:var(--gold-accent)}
+.orbit-scene .ring-three{border-color:color-mix(in srgb,var(--gold-accent) 40%,var(--line))}
+.orbit-scene a.orbit-label:hover{border-color:var(--gold-accent)}
+:focus-visible{outline-color:var(--gold-accent)}
