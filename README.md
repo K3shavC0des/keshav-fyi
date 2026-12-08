@@ -36,3 +36,7 @@ The generated assets use root-relative URLs, so the intended deployment is the c
 ## Verification
 
 Build, JavaScript syntax, generated links, and simulated interaction checks were run during development. Visual browser review and accessibility/performance audits remain outstanding. Review the site before final domain launch.
+
+## Globe geography
+
+The orbit center is now a country-outlined globe, initially facing North America with Canada highlighted. It uses locally bundled Natural Earth 1:110m country data (177 features; coordinates rounded to two decimal places). Major countries are labeled, and the identity is positioned over Canada beside an approximate Kingston, Ontario marker. All geometry rotates with the globe. The map palette responds to light/dark themes and the live theme slider. Source and public-domain information are in `public/world-map-source.txt`.

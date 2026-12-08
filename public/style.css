@@ -216,3 +216,7 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 /* Culture shares the white title color; the spirit line uses half its size. */
 .interest-inner .interest-title .culture{color:#fff}
 .interest-inner .interest-title .spirit{display:block;margin-top:.45em;font-size:.5em;line-height:1.5;letter-spacing:0;color:#fff}
+
+/* Give the globe enough room for Canada and the campus-area identity. */
+.orbit-scene .core{width:190px;height:190px}
+.core-sphere{width:190px;height:190px}
