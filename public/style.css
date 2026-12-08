@@ -213,3 +213,7 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 
 .hero-copy .identity{margin-top:32px}
 @media(max-width:720px){body{padding-top:55px}html{scroll-padding-top:74px}}
+
+/* Culture shares the white title color; the spirit line uses half its size. */
+.interest-inner .interest-title .culture{color:#fff}
+.interest-inner .interest-title .spirit{display:block;margin-top:.45em;font-size:.5em;line-height:1.5;letter-spacing:0;color:#fff}
