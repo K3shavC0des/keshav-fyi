@@ -37,9 +37,9 @@ function prepareSphereTexture(){
   for(const y of [128,384]){textureContext.beginPath();textureContext.moveTo(0,y);textureContext.lineTo(1024,y);textureContext.stroke();}
   textureContext.textAlign='center';textureContext.textBaseline='middle';
   textureContext.font='700 110px Arial, sans-serif';
-  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',470,278);
-  textureContext.font='700 42px Arial, sans-serif';
-  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s Uni',595,197);
+  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',512,240);
+  textureContext.font='600 28px Arial, sans-serif';
+  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',512,320,300);
   texturePixels=textureContext.getImageData(0,0,1024,512).data;
 }
 function drawSphere(){

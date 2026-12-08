@@ -205,7 +205,8 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 .label-apps{--label-x:112px;--label-y:119px;--label-z:30px}
 .label-notes{--label-x:0px;--label-y:-110px;--label-z:-135px}
 .core .core-mark{position:relative;font-size:27px;letter-spacing:-1px;color:var(--ink)}
-.core-mark sup{position:absolute;top:-12px;right:-12px;color:var(--blue);font-size:10px;letter-spacing:0;white-space:nowrap}
+.core .core-mark{flex-direction:column;text-align:center}
+.core-mark .core-university{display:block;color:var(--blue);font-size:8px;line-height:1.4;letter-spacing:0;white-space:nowrap}
 
 /* Header identity removed: keep just the navigation and slider in one row. */
 .portfolio-nav .in{justify-content:flex-end}
