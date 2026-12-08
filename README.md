@@ -40,3 +40,7 @@ Build, JavaScript syntax, generated links, and simulated interaction checks were
 ## Globe geography
 
 The orbit center is now a country-outlined globe, initially facing North America with Canada highlighted. It uses locally bundled Natural Earth 1:110m country data (177 features; coordinates rounded to two decimal places). Major countries are labeled, and the identity is positioned over Canada beside an approximate Kingston, Ontario marker. All geometry rotates with the globe. The map palette responds to light/dark themes and the live theme slider. Source and public-domain information are in `public/world-map-source.txt`.
+
+## Coming-soon destinations
+
+Lab, Apps and Notes now open local `/lab/`, `/apps/` and `/notes/` pages. The build creates a directory index for each from `src/coming-soon.html`, reusing the homepage navigation and footer. They share the light/dark slider and offer a Back to home link. The orbit uses these local routes until the future destinations are launched. The slider's visible help tooltip has been removed on both sites.

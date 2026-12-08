@@ -5,4 +5,18 @@ const cards=ecosystem.toSorted((a,b)=>a.order-b.order).map((e,index)=>`<a class=
 let html=await readFile('src/index.html','utf8');
 html=html.replaceAll('{{CARDS}}',cards).replaceAll('{{YEAR}}',new Date().getFullYear()).replaceAll('{{SOCIALS}}',socials.map(s=>`<a href="${esc(s.url)}">${esc(s.name)}</a>`).join('')).replaceAll('{{DESCRIPTION}}',esc(identity.description)).replaceAll('{{FEATURED}}',featured.length?`<section class="section" id="featured"><h2>Selected work</h2>${featured.map(f=>`<article><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><a href="${esc(f.url)}">Read about the project</a></article>`).join('')}</section>`:'');
 await mkdir('dist',{recursive:true}); await writeFile('dist/index.html',html); await cp('public','dist',{recursive:true});
-console.log('Built static site in dist/');
+const soonTemplate=await readFile('src/coming-soon.html','utf8');
+const header=html.match(/<nav class="portfolio-nav[\s\S]*?<\/nav>/)[0].replaceAll(' aria-current="page"','');
+const footer=html.match(/<footer[\s\S]*?<\/footer>/)[0].replaceAll(' aria-current="page"','');
+const upcoming={
+  lab:{name:'Lab',description:'Experiments, research, and new possibilities. A space for curiosity is taking shape.'},
+  apps:{name:'Apps',description:'Small tools. Useful ideas. Something new is being built here.'},
+  notes:{name:'Notes',description:'Ideas, discoveries, and things worth sharing. The next chapter is on its way.'}
+};
+for(const [slug,page]of Object.entries(upcoming)){
+  const output=soonTemplate.replaceAll('{{HEADER}}',header).replaceAll('{{FOOTER}}',footer)
+    .replaceAll('{{NAME}}',esc(page.name)).replaceAll('{{SLUG}}',slug).replaceAll('{{DESCRIPTION}}',esc(page.description));
+  await mkdir(`dist/${slug}`,{recursive:true});
+  await writeFile(`dist/${slug}/index.html`,output);
+}
+console.log('Built homepage and three coming-soon pages in dist/');
