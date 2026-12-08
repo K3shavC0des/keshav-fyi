@@ -1,4 +1,4 @@
-// Four seconds intact, three seconds of glass fragments, one second black, home.
+// Four seconds intact, six seconds of glass fragments, two seconds black, home.
 (() => {
   if(!document.querySelector('.coming-soon'))return;
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,7 +38,7 @@
     for(const animation of animations)animation.cancel();
     animations.length=0;
     layer.replaceChildren();layer.classList.add('is-black');
-    later(()=>location.replace('/'),1000);
+    later(()=>location.replace('/'),2000);
   }
   function snapshotTemplate(width){
     const snapshot=document.createElement('div');
@@ -65,8 +65,8 @@
   }
   function shatter(){
     if(document.hidden){stop();return;}
-    // Keep the same eight-second sequence without motion for reduced-motion users.
-    if(reducedMotion.matches){later(blackThenHome,3000);return;}
+    // Keep the same twelve-second sequence without motion for reduced-motion users.
+    if(reducedMotion.matches){later(blackThenHome,6000);return;}
     const width=document.documentElement.clientWidth,height=innerHeight;
     const budget=width<700?320:480;
     const columns=Math.ceil(Math.sqrt(budget*width/height/2));
@@ -112,13 +112,13 @@
           {transform:'translate3d(0,0,0) rotate(0deg)',opacity:1},
           {opacity:1,offset:.35},
           {transform:`translate3d(${dx}px,${dy}px,${Math.random()*240}px) rotate(${turn}deg) rotateY(${turn*.6}deg) scale(.7)`,opacity:0}
-        ],{duration:2200+Math.random()*500,delay:Math.random()*180,easing:'cubic-bezier(.25,.5,.5,1)',fill:'forwards'}));
+        ],{duration:4400+Math.random()*1000,delay:Math.random()*360,easing:'cubic-bezier(.25,.5,.5,1)',fill:'forwards'}));
       }
     }catch{
       // Older browsers still get a clean black transition and return home.
       layer.replaceChildren();
     }
-    later(blackThenHome,3000);
+    later(blackThenHome,6000);
   }
   function start(){
     if(started||stopped)return;started=true;

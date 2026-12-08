@@ -50,3 +50,5 @@ The build now versions CSS, JavaScript, map data and the globe fallback image by
 ## Coming-soon glass transition
 
 The three placeholder pages wait four seconds, break into triangular fragments for three seconds, show black for one second, then return to `/`. The effect uses clipped DOM snapshots of the current page rather than a third-party capture library. Escape stops it and restores the page; interacting with a navigation link or theme control, leaving the tab, or resizing the layout also cancels it. Reduced motion keeps the page static during the motion interval before the final black transition. The homepage never runs this sequence.
+
+Current transition timing: four seconds unchanged, six seconds of glass fragments, two seconds black, then home (12 seconds total).
