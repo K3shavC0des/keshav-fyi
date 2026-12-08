@@ -180,3 +180,9 @@ a.card:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
 :root[data-theme=dark] .portfolio-nav .me{color:#fff}
 :root[data-theme=light] .portfolio-nav .me{color:#0e1319}
 html[data-theme].is-theme-dragging .portfolio-nav .me{color:var(--ink)}
+
+/* Match the headline's two-color treatment and keep the identity left aligned. */
+.portfolio-nav .me{display:inline-flex;justify-content:flex-start;gap:.22em;text-align:left;margin-right:auto}
+.portfolio-nav .me .name-accent{color:#a1b6ff}
+:root[data-theme=light] .portfolio-nav .me .name-accent{color:#234edb}
+html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--blue)}
