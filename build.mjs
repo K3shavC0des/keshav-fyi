@@ -3,7 +3,7 @@ import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
 import {identity,ecosystem,socials,featured} from './src/content.mjs';
 // Content versions prevent stale browser/CDN assets after a deployment.
 const versions=new Map();
-for(const file of ['style.css','navigation.js','theme.js','orbit.js','world-countries.json','globe-fallback.png']){
+for(const file of ['style.css','navigation.js','theme.js','orbit.js','world-countries.json','globe-fallback.png','coming-soon.js']){
   versions.set(file,createHash('sha256').update(await readFile(`public/${file}`)).digest('hex').slice(0,12));
 }
 function versionAssets(markup){

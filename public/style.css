@@ -259,3 +259,12 @@ html[data-theme].is-theme-dragging{--gold-accent:color-mix(in srgb,#ffd400,#7a60
 .orbit-scene .ring-three{border-color:color-mix(in srgb,var(--gold-accent) 40%,var(--line))}
 .orbit-scene a.orbit-label:hover{border-color:var(--gold-accent)}
 :focus-visible{outline-color:var(--gold-accent)}
+
+/* Short, local-only glass transition for the three placeholder pages. */
+body.is-shattering{background:#000;overflow:hidden}
+body.is-shattering>:not(.glass-layer){visibility:hidden}
+.glass-layer{position:fixed;inset:0;z-index:1000;overflow:hidden;perspective:1100px;pointer-events:none;visibility:visible}
+.glass-layer.is-black{background:#000}
+.glass-shard{position:absolute;overflow:hidden;transform-origin:center center;backface-visibility:visible;will-change:transform,opacity;pointer-events:none}
+.glass-snapshot{position:absolute;box-sizing:border-box;overflow:hidden;transform:translateZ(0);pointer-events:none;user-select:none}
+@media(prefers-reduced-motion:reduce){.glass-shard{display:none}}

@@ -46,3 +46,7 @@ The orbit center is now a country-outlined globe, initially facing North America
 Lab, Apps and Notes now open local `/lab/`, `/apps/` and `/notes/` pages. The build creates a directory index for each from `src/coming-soon.html`, reusing the homepage navigation and footer. They share the light/dark slider and offer a Back to home link. The orbit uses these local routes until the future destinations are launched. The slider's visible help tooltip has been removed on both sites.
 
 The build now versions CSS, JavaScript, map data and the globe fallback image by content hash to avoid stale browser assets. The center displays a bundled globe preview immediately; the rotating canvas replaces it only after country data has loaded successfully. A failed map request keeps the globe image visible instead of reverting to a plain sphere.
+
+## Coming-soon glass transition
+
+The three placeholder pages wait four seconds, break into triangular fragments for three seconds, show black for one second, then return to `/`. The effect uses clipped DOM snapshots of the current page rather than a third-party capture library. Escape stops it and restores the page; interacting with a navigation link or theme control, leaving the tab, or resizing the layout also cancels it. Reduced motion keeps the page static during the motion interval before the final black transition. The homepage never runs this sequence.
