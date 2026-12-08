@@ -186,3 +186,12 @@ html[data-theme].is-theme-dragging .portfolio-nav .me{color:var(--ink)}
 .portfolio-nav .me .name-accent{color:#a1b6ff}
 :root[data-theme=light] .portfolio-nav .me .name-accent{color:#234edb}
 html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--blue)}
+
+/* Full white name, spaced blue suffix. */
+.portfolio-nav .me{gap:0}
+.portfolio-nav .me .name-accent{margin-left:.65em}
+
+/* Use exactly the same left edge as the homepage's .wrap content. */
+.portfolio-nav .in{width:min(1180px,calc(100% - 96px));max-width:none;padding-left:0;padding-right:0}
+@media(max-width:1000px){.portfolio-nav .in{width:calc(100% - 64px)}}
+@media(max-width:720px){.portfolio-nav .in{width:calc(100% - 40px)}}
