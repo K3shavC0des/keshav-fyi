@@ -223,7 +223,7 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 /* Quiet, centered placeholders share the homepage palette and navigation. */
 .coming-soon{min-height:calc(100svh - 55px);display:grid;place-items:center;padding:80px 24px;text-align:center;position:relative;overflow:hidden;isolation:isolate}
 .coming-soon::before{content:"";position:absolute;width:min(640px,90vw);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;z-index:-1;opacity:.5;box-shadow:0 0 0 70px color-mix(in srgb,var(--line),transparent 85%)}
-.coming-soon-copy{max-width:640px}
+.coming-soon-copy{width:100%;max-width:640px;margin-inline:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
 .coming-soon .eyebrow{margin-bottom:24px}
 .coming-soon h1{font-size:clamp(44px,7vw,76px);line-height:1.12;letter-spacing:-.04em;margin:0}
 .soon-description{font-size:18px;line-height:1.7;color:var(--muted);max-width:440px;margin:28px auto}
@@ -236,3 +236,8 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 .core .core-sphere{opacity:0}
 .sphere-ready .core-sphere{opacity:1}
 .sphere-ready .globe-fallback{visibility:hidden}
+
+/* Explicit component alignment keeps every placeholder line centered. */
+.coming-soon::before{left:50%;top:50%;transform:translate(-50%,-50%)}
+.coming-soon h1,.coming-soon .eyebrow,.coming-soon .soon-description{text-align:center;width:100%}
+.coming-soon .soon-home{align-self:center}

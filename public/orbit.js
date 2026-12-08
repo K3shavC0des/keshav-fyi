@@ -90,12 +90,12 @@ function prepareSphereTexture(){
   textureContext.strokeStyle=`rgb(${rgbAccent})`;textureContext.lineWidth=2;
   textureContext.beginPath();textureContext.moveTo(kx-6,ky);textureContext.lineTo(kx-26,ky);textureContext.stroke();
   textureContext.strokeStyle=ocean;textureContext.lineWidth=9;
-  textureContext.font='700 50px Arial, sans-serif';
-  textureContext.strokeText('Keshav',kx-105,ky-40);
-  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',kx-105,ky-40);
-  textureContext.font='600 17px Arial, sans-serif';
-  textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-105,ky,160);
-  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-105,ky,160);
+  textureContext.font='700 80px Arial, sans-serif';
+  textureContext.strokeText('Keshav',kx-70,ky-30);
+  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',kx-70,ky-30);
+  textureContext.font='600 30px Arial, sans-serif';
+  textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-70,ky+36,190);
+  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-70,ky+36,190);
   texturePixels=textureContext.getImageData(0,0,1024,512).data;
 }
 function drawSphere(){
