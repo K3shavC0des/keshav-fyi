@@ -1,0 +1,38 @@
+# Keshav.fyi
+
+Personal umbrella website for Keshav Kumar. The separate portfolio remains at https://portfolio.keshav.fyi/.
+
+## Local preview
+
+Requires Node.js 22 or later. No dependency installation is needed.
+
+```sh
+npm run dev
+```
+
+Open http://127.0.0.1:4321. Rebuild with `npm run build` after source edits, or restart the server. The server serves the generated `dist/` folder.
+
+## Source
+
+- `src/index.html`: page layout, navigation, contact links and metadata.
+- `src/content.mjs`: destination cards and optional featured work.
+- `public/style.css`: responsive layout, themes and interactive artwork styles.
+- `public/theme.js`: wide menu slider; 65% travel commits a theme change on release.
+- `public/orbit.js`: mouse/touch orbit controls and shaded rotating sphere.
+- `build.mjs`: produces the static deployment in `dist/`.
+
+Each load starts in dark mode. During a theme drag, colors blend continuously; the handle stays under pointer control until release. The orbit supports three rotations plus two translations without visible instructions. Keyboard controls remain available.
+
+All four destination cards are full-card links. Lab, Apps and Notes retain In development labels; their deployment has not been verified.
+
+## GitHub Pages
+
+The included workflow builds with Node.js 22 and uploads only `dist/`. In repository Settings → Pages, the owner must select GitHub Actions as the publishing source. A private personal repository requires an eligible GitHub plan; otherwise the owner can choose to make it public.
+
+Set the custom domain to `keshav.fyi` in Pages settings, configure the domain's DNS using GitHub's instructions, and enable HTTPS when available. Preserve the portfolio subdomain and all email records. Merely pushing code does not configure a custom domain.
+
+The generated assets use root-relative URLs, so the intended deployment is the custom-domain root. A default github.io repository subpath needs an asset-path adaptation for preview.
+
+## Verification
+
+Build, JavaScript syntax, generated links, and simulated interaction checks were run during development. Visual browser review and accessibility/performance audits remain outstanding. Review the site before final domain launch.

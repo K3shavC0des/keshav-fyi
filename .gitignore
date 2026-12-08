@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.DS_Store
+.openai/
+portfolio-source/
+*.zip
+*.tar.gz
