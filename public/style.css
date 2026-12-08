@@ -195,3 +195,14 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 .portfolio-nav .in{width:min(1180px,calc(100% - 96px));max-width:none;padding-left:0;padding-right:0}
 @media(max-width:1000px){.portfolio-nav .in{width:calc(100% - 64px)}}
 @media(max-width:720px){.portfolio-nav .in{width:calc(100% - 40px)}}
+
+/* Orbit destinations stay readable and use native links. Notes lives behind. */
+.orbit-scene a.orbit-label{left:50%;top:50%;right:auto;bottom:auto;pointer-events:auto;cursor:pointer;min-height:36px;display:flex;align-items:center;padding:5px 13px;color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13px;text-decoration:none;transform:translate(-50%,-50%) translate3d(var(--label-x),var(--label-y),var(--label-z)) rotateZ(var(--inverse-roll)) rotateY(var(--inverse-yaw)) rotateX(var(--inverse-pitch))}
+.orbit-scene a.orbit-label:hover{border-color:var(--blue);color:var(--blue);background:var(--soft)}
+.orbit-scene a.orbit-label[hidden]{display:none}
+.label-portfolio{--label-x:100px;--label-y:-115px;--label-z:50px}
+.label-lab{--label-x:-142px;--label-y:24px;--label-z:40px}
+.label-apps{--label-x:112px;--label-y:119px;--label-z:30px}
+.label-notes{--label-x:0px;--label-y:-110px;--label-z:-135px}
+.core .core-mark{position:relative;font-size:27px;letter-spacing:-1px;color:var(--ink)}
+.core-mark sup{position:absolute;top:-12px;right:-12px;color:var(--blue);font-size:10px;letter-spacing:0;white-space:nowrap}

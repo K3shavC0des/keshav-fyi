@@ -1,11 +1,12 @@
 // Three rotations (yaw, pitch, roll) plus horizontal/vertical translation.
 const orbit=document.querySelector('#orbit');
+const notesLink=orbit.querySelector('.label-notes');
 const frontView={pitch:0,yaw:0,roll:0};
 let orientation={pitch:0,yaw:0,roll:0,x:0,y:0};
 const orbitPointers=new Map();
 let lastGesture=null;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-// A ray-shaded sphere with the k. texture wrapped onto its surface.
+// A ray-shaded sphere with the identity wrapped onto its surface.
 const sphereCanvas=orbit.querySelector('.core-sphere');
 const sphereContext=sphereCanvas.getContext('2d');
 const sphereTexture=document.createElement('canvas');
@@ -34,10 +35,11 @@ function prepareSphereTexture(){
   textureContext.strokeStyle=`rgba(${rgbInk},.09)`;textureContext.lineWidth=2;
   for(let x=0;x<1024;x+=128){textureContext.beginPath();textureContext.moveTo(x,0);textureContext.lineTo(x,512);textureContext.stroke();}
   for(const y of [128,384]){textureContext.beginPath();textureContext.moveTo(0,y);textureContext.lineTo(1024,y);textureContext.stroke();}
-  textureContext.font='700 230px Arial, sans-serif';
   textureContext.textAlign='center';textureContext.textBaseline='middle';
-  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('k',490,266);
-  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('.',584,266);
+  textureContext.font='700 110px Arial, sans-serif';
+  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',470,278);
+  textureContext.font='700 42px Arial, sans-serif';
+  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s Uni',595,197);
   texturePixels=textureContext.getImageData(0,0,1024,512).data;
 }
 function drawSphere(){
@@ -81,6 +83,9 @@ function paintOrbit(){
   }
   orbit.style.setProperty('--pan-x',`${orientation.x}px`);
   orbit.style.setProperty('--pan-y',`${orientation.y}px`);
+  // The far-side destination appears only after the sphere is turned around.
+  const notesFacing=-Math.cos(orientation.pitch*Math.PI/180)*Math.cos(orientation.yaw*Math.PI/180);
+  notesLink.hidden=notesFacing<.15;
   scheduleSphere();
 }
 function gestureSample(){
@@ -91,7 +96,7 @@ function gestureSample(){
 function moveOrbit(dx,dy){orientation.x=clamp(orientation.x+dx,-70,70);orientation.y=clamp(orientation.y+dy,-55,55);}
 paintOrbit();
 orbit.addEventListener('pointerdown',event=>{
-  if(event.button!==0||orbitPointers.size>=2)return;
+  if(event.target.closest('a')||event.button!==0||orbitPointers.size>=2)return;
   event.preventDefault();orbit.classList.add('is-orbit-pointer');
   orbit.classList.remove('is-orbit-settling');orbit.classList.add('is-orbit-dragging');
   orbitPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
@@ -120,6 +125,7 @@ function resetGesture(){orbitPointers.clear();lastGesture=null;orbit.classList.r
 orbit.addEventListener('blur',resetGesture);
 addEventListener('blur',resetGesture);
 orbit.addEventListener('keydown',event=>{
+  if(event.target.closest('a'))return;
   orbit.classList.remove('is-orbit-pointer');
   if(event.key==='Home'){event.preventDefault();orientation={...frontView,x:0,y:0};paintOrbit();return;}
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
