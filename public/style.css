@@ -174,3 +174,9 @@ html[data-theme].is-theme-dragging{
 a.card{color:var(--ink);cursor:pointer;text-decoration:none}
 a.card:hover{text-decoration:none}
 a.card:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+
+/* Shared identity styling: larger, bold name with theme-appropriate contrast. */
+.portfolio-nav .me{font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.035em}
+:root[data-theme=dark] .portfolio-nav .me{color:#fff}
+:root[data-theme=light] .portfolio-nav .me{color:#0e1319}
+html[data-theme].is-theme-dragging .portfolio-nav .me{color:var(--ink)}
