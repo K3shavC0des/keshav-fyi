@@ -44,3 +44,5 @@ The orbit center is now a country-outlined globe, initially facing North America
 ## Coming-soon destinations
 
 Lab, Apps and Notes now open local `/lab/`, `/apps/` and `/notes/` pages. The build creates a directory index for each from `src/coming-soon.html`, reusing the homepage navigation and footer. They share the light/dark slider and offer a Back to home link. The orbit uses these local routes until the future destinations are launched. The slider's visible help tooltip has been removed on both sites.
+
+The build now versions CSS, JavaScript, map data and the globe fallback image by content hash to avoid stale browser assets. The center displays a bundled globe preview immediately; the rotating canvas replaces it only after country data has loaded successfully. A failed map request keeps the globe image visible instead of reverting to a plain sphere.

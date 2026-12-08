@@ -19,7 +19,7 @@ let globeCountries=[];
 const globeCenter={lon:-90*Math.PI/180,lat:50*Math.PI/180};
 // Kingston is an approximate campus-area marker, not a street-level map.
 const kingston={lon:-76.5,lat:44.2};
-fetch('/world-countries.json').then(response=>{
+fetch(sphereCanvas.dataset.mapSrc||'/world-countries.json').then(response=>{
   if(!response.ok)throw Error('Map request failed');
   return response.json();
 }).then(countries=>{globeCountries=countries;textureKey='';scheduleSphere();})
@@ -100,7 +100,7 @@ function prepareSphereTexture(){
 }
 function drawSphere(){
   sphereFrame=0;
-  if(!sphereContext)return;
+  if(!sphereContext||!globeCountries.length)return;
   prepareSphereTexture();
   const size=sphereCanvas.width,radius=size/2-2;
   const pixels=sphereContext.createImageData(size,size);

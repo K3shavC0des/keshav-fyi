@@ -229,3 +229,10 @@ html[data-theme].is-theme-dragging .portfolio-nav .me .name-accent{color:var(--b
 .soon-description{font-size:18px;line-height:1.7;color:var(--muted);max-width:440px;margin:28px auto}
 .soon-home{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);border-bottom:1px solid currentColor;padding:6px 0}
 @media(max-width:540px){.coming-soon{padding:64px 24px}.soon-description{font-size:16px}}
+
+/* Show the actual globe immediately, including when map loading fails. */
+.core .globe-fallback{position:absolute;inset:0;width:190px;height:190px;border-radius:50%;object-fit:contain;pointer-events:none}
+.core .core-mark{visibility:hidden}
+.core .core-sphere{opacity:0}
+.sphere-ready .core-sphere{opacity:1}
+.sphere-ready .globe-fallback{visibility:hidden}
