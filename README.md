@@ -49,6 +49,8 @@ The build now versions CSS, JavaScript, map data and the globe fallback image by
 
 ## Coming-soon glass transition
 
-The three placeholder pages wait four seconds, break into triangular fragments for three seconds, show black for one second, then return to `/`. The effect uses clipped DOM snapshots of the current page rather than a third-party capture library. Escape stops it and restores the page; interacting with a navigation link or theme control, leaving the tab, or resizing the layout also cancels it. Reduced motion keeps the page static during the motion interval before the final black transition. The homepage never runs this sequence.
+The three placeholder pages wait four seconds, break into triangular fragments for three seconds, show black for one second, then return to `/`. The effect uses one viewport snapshot and one bounded animation canvas. A locally bundled html2canvas 1.4.1 capture library (MIT; license in public/vendor) creates the snapshot. Escape stops it and restores the page; interacting with a navigation link or theme control, leaving the tab, or resizing the layout also cancels it. Reduced motion keeps the page static during the motion interval before the final black transition. The homepage never runs this sequence.
 
 Current transition timing: four seconds unchanged, six seconds of glass fragments, two seconds black, then home (12 seconds total).
+
+Mobile glass rendering now uses one animation canvas rather than hundreds of DOM snapshots. Capture and output bitmaps are each capped at 1.5 megapixels and released after the effect. Address-bar height changes do not cancel playback; real layout-width changes still do. A local drawing fallback handles unsupported capture styles without reloading the page. Timing remains four seconds intact, six seconds breaking, and two seconds black before returning home. Reduced-motion preferences are respected.

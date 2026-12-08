@@ -265,6 +265,6 @@ body.is-shattering{background:#000;overflow:hidden}
 body.is-shattering>:not(.glass-layer){visibility:hidden}
 .glass-layer{position:fixed;inset:0;z-index:1000;overflow:hidden;perspective:1100px;pointer-events:none;visibility:visible}
 .glass-layer.is-black{background:#000}
-.glass-shard{position:absolute;overflow:hidden;transform-origin:center center;backface-visibility:visible;will-change:transform,opacity;pointer-events:none}
-.glass-snapshot{position:absolute;box-sizing:border-box;overflow:hidden;transform:translateZ(0);pointer-events:none;user-select:none}
-@media(prefers-reduced-motion:reduce){.glass-shard{display:none}}
+
+
+.glass-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
