@@ -54,3 +54,8 @@ The three placeholder pages wait four seconds, break into triangular fragments f
 Current transition timing: four seconds unchanged, six seconds of glass fragments, two seconds black, then home (12 seconds total).
 
 Mobile glass rendering now uses one animation canvas rather than hundreds of DOM snapshots. Capture and output bitmaps are each capped at 1.5 megapixels and released after the effect. Address-bar height changes do not cancel playback; real layout-width changes still do. A local drawing fallback handles unsupported capture styles without reloading the page. Timing remains four seconds intact, six seconds breaking, and two seconds black before returning home. Reduced-motion preferences are respected.
+
+
+## Responsive personal site
+
+The approved responsive design uses a dark opening theme, white/blue headings, compact mobile navigation, and the shared footer message: “Open to software engineering internships and AI/ML research.” Theme changes apply to the current page; opening or reloading starts dark. No DNS or email records are modified by the source changes.
