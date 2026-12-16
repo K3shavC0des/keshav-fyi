@@ -93,9 +93,9 @@ function prepareSphereTexture(){
   textureContext.font='700 80px Arial, sans-serif';
   textureContext.strokeText('Keshav',kx-70,ky+40);
   textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',kx-70,ky+40);
-  textureContext.font='600 30px Arial, sans-serif';
-  textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-70,ky-40,190);
-  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-70,ky-40,190);
+  textureContext.font='600 36px Arial, sans-serif';
+  textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-70,ky-40,228);
+  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-70,ky-40,228);
   texturePixels=textureContext.getImageData(0,0,1024,512).data;
 }
 function drawSphere(){

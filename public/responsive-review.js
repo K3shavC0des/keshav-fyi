@@ -25,3 +25,25 @@
  dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const controls=[...dialog.querySelectorAll('button,a[href]')],first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
  matchMedia('(min-width:900px)').addEventListener('change',e=>{if(e.matches)dismiss();});
 })();
+
+// Mobile card stack with swipe and accessible direct-selection controls.
+(()=>{
+ const row=document.querySelector('.current-grid');if(!row)return;
+ const cards=[...row.querySelectorAll('.current-card')],mobile=matchMedia('(max-width:767px)');let active=0;
+ const dots=document.createElement('div');dots.className='current-pagination';dots.setAttribute('role','group');dots.setAttribute('aria-label','Choose a highlight');
+ const buttons=cards.map((card,index)=>{const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',`Show ${card.querySelector('h3').textContent}`);button.addEventListener('click',()=>select(index));dots.append(button);return button;});row.after(dots);
+ cards.forEach(card=>{const cue=document.createElement('span');cue.className='card-swipe-cue';cue.setAttribute('aria-hidden','true');cue.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>';card.append(cue);});
+ function select(index){active=(index+cards.length)%cards.length;cards.forEach((card,i)=>{const depth=(i-active+cards.length)%cards.length;card.style.setProperty('--stack-depth',depth);card.classList.toggle('is-front',depth===0);card.inert=mobile.matches&&depth!==0;});buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));}
+ let start,swiped=false,busy=false;
+ function toss(dx,dy){
+  if(busy)return;busy=true;swiped=true;
+  const outgoing=cards[active],horizontal=Math.abs(dx)>=Math.abs(dy),forward=horizontal?dx<0:dy<0;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const animation=outgoing.animate(reduced?[{opacity:1},{opacity:0}]:[{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${horizontal?Math.sign(dx)*135:Math.sign(dx)*25}%,${horizontal?Math.sign(dy)*15:Math.sign(dy)*110}%) rotate(${horizontal?Math.sign(dx)*14:Math.sign(dy)*6}deg) scale(.94)`,opacity:0}],{duration:reduced?80:280,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'});
+  animation.finished.then(()=>{select(active+(forward?1:-1));animation.cancel();busy=false;setTimeout(()=>swiped=false,350);}).catch(()=>{busy=false;swiped=false;});
+ }
+ row.addEventListener('touchstart',e=>{if(busy)return;start={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+ row.addEventListener('touchend',e=>{if(!start||!mobile.matches)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(Math.max(Math.abs(dx),Math.abs(dy))>40)toss(dx,dy);},{passive:true});
+ row.addEventListener('touchcancel',()=>{start=null;},{passive:true});row.addEventListener('click',e=>{if(swiped||busy){e.preventDefault();e.stopPropagation();}},true);
+ mobile.addEventListener('change',()=>select(active));select(0);
+})();

@@ -60,7 +60,7 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 :root[data-theme=light] .review-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]),:root[data-theme=light] .mobile-navigation-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]){background:var(--menu-surface)}
 
 /* A concise gold punch line beneath the main headline. */
-.hero-punchline{color:#ffd400;font-size:clamp(19.2px,1.86vw,26.4px);line-height:1.5;font-weight:400;margin:18px 0 0;max-width:100%;text-wrap:balance}:root[data-theme=light] .hero-punchline{color:#7a6000}
+.hero-punchline{color:#ffd400;font-size:clamp(16px,1.55vw,22px);line-height:1.5;font-weight:400;margin:18px 0 0;max-width:100%;text-wrap:balance}:root[data-theme=light] .hero-punchline{color:#7a6000}
 
 /* Homepage review: bring evidence of the work closer to the introduction. */
 .current-work{padding-block:12px 28px}.current-heading{margin-bottom:18px}.current-heading .eyebrow{font-size:10px;letter-spacing:1.6px;margin:0 0 8px;color:var(--muted)}.current-heading h2{font-size:clamp(19px,1.8vw,25px);letter-spacing:-.7px}.current-heading h2 span{color:var(--blue)}
@@ -75,9 +75,9 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 @media(max-width:767px){.hero-copy{text-align:center}.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-punchline{margin-inline:auto}}
 
 /* Enlarge the entire orbit illustration proportionally. */
-.orbit-interactive .orbit{--orbit-scale:.67;height:275px}
-@media(min-width:768px){.orbit-interactive .orbit{--orbit-scale:.96;height:375px}}
-@media(max-width:380px){.orbit-interactive .orbit{--orbit-scale:.61;height:260px}}
+.orbit-interactive .orbit{--orbit-scale:.737;height:302.5px}
+@media(min-width:768px){.orbit-interactive .orbit{--orbit-scale:1.056;height:412.5px}}
+@media(max-width:380px){.orbit-interactive .orbit{--orbit-scale:.671;height:286px}}
 
 /* Keep Portfolio prominent without an oversized orbit label. */
 .orbit-scene a.orbit-label.label-portfolio{font-size:13px;min-height:36px;padding:4px 8px;font-weight:600}
@@ -100,3 +100,40 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 :is(.portfolio-footer,.footer,.sarview-footer){position:relative;border-top:0;margin-top:24px}
 :is(.portfolio-footer,.footer,.sarview-footer)::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 40px));height:1px;background:#344451}
 :root[data-theme=light] :is(.portfolio-footer,.footer,.sarview-footer)::before{background:#dbe1e8}
+
+/* Engraved footer separator: recessed shadow with a fine lower highlight. */
+:is(.portfolio-footer,.footer,.sarview-footer)::before{height:2px;background:linear-gradient(to bottom,#05090e 0 50%,#263340 50% 100%);box-shadow:0 -1px 2px #0002;border-radius:1px}
+:root[data-theme=light] :is(.portfolio-footer,.footer,.sarview-footer)::before{background:linear-gradient(to bottom,#c3cbd4 0 50%,#fff 50% 100%);box-shadow:0 -1px 2px #1525380a}
+
+/* Mobile work highlights: one compact swipe row; desktop keeps three columns. */
+.current-pagination{display:none}
+@media(max-width:767px){
+ .current-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 2px 8px;margin-inline:-2px}
+ .current-grid::-webkit-scrollbar{display:none}
+ .current-grid .current-card{flex:0 0 calc(100% - 24px);scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
+ .current-pagination{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:2px}
+ .current-pagination button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:50%}
+ .current-pagination button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.4;transition:background .2s,opacity .2s}
+ .current-pagination button[aria-pressed=true]::before{background:#ffd400;opacity:1;width:8px;height:8px}
+ .current-pagination button:focus-visible{outline:2px solid #ffd400;outline-offset:-3px}
+}
+@media(prefers-reduced-motion:reduce){.current-pagination button::before{transition:none}}
+
+/* Alternative mobile presentation: a compact playing-card stack. */
+@media(max-width:767px){
+ .current-grid{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;touch-action:pan-y;gap:0;margin:0 16px 0 0;padding:0 0 20px}
+ .current-grid .current-card{grid-area:1/1;width:100%;align-self:stretch;transform:translate(calc(var(--stack-depth,0) * 7px),calc(var(--stack-depth,0) * 8px)) rotate(calc(var(--stack-depth,0) * 1deg));transform-origin:50% 100%;z-index:calc(3 - var(--stack-depth,0));background:#17222d;box-shadow:0 5px 18px #0003;transition:transform .28s ease,opacity .28s ease;border-color:#425262}
+ .current-grid .current-card:not(.is-front){pointer-events:none}
+ .current-grid .current-card:not(.is-front)>*{visibility:hidden}
+ .current-grid .current-card.is-front{background:linear-gradient(135deg,color-mix(in srgb,var(--card-accent) 7%,#17222d),#10151c)}
+ :root[data-theme=light] .current-grid .current-card{background:#e1e7ef}
+ :root[data-theme=light] .current-grid .current-card.is-front{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){.current-grid .current-card{transition:none}}
+
+/* A small on-card cue hints at horizontal swiping. */
+.card-swipe-cue{display:none}
+@media(max-width:767px){.current-grid .current-card{padding-bottom:30px}.card-swipe-cue{display:block;position:absolute;right:14px;bottom:9px;color:var(--card-accent);font-size:21px;line-height:1;pointer-events:none}}
+
+/* Four-direction swipe gestures are confined to the card surface. */
+@media(max-width:767px){.current-grid .current-card{touch-action:none}}
