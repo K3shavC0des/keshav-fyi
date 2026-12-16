@@ -11,3 +11,15 @@
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>trigger.focus());
  dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const checked=dialog.querySelector('input:checked');if(e.shiftKey&&document.activeElement===close){e.preventDefault();checked.focus();}else if(!e.shiftKey&&document.activeElement===checked){e.preventDefault();close.focus();}});
 })();
+
+// Refresh history visits instead of displaying an old browser snapshot.
+(()=>{
+ let refreshing=false;
+ window.addEventListener('pageshow',event=>{
+  const navigation=performance.getEntriesByType('navigation')[0];
+  if(!refreshing&&(event.persisted||navigation?.type==='back_forward')){
+   refreshing=true;
+   window.location.reload();
+  }
+ });
+})();

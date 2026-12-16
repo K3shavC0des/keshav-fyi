@@ -86,10 +86,10 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 .orbit-scene a.orbit-label{font-size:13px;min-height:36px;padding:4px 8px;font-weight:600}
 
 /* Lead with the discipline and achievement, then the project name. */
-.current-card .current-kind{font-size:25.6px;font-weight:600;line-height:1.3;letter-spacing:-.4px;text-transform:none}
+.current-card .current-kind{font-size:20.48px;font-weight:600;line-height:1.3;letter-spacing:-.4px;text-transform:none}
 .current-card h3{font-size:14px;font-weight:500;line-height:1.4;margin:10px 0 6px;color:var(--ink)}
 .current-context{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 8px}
-@media(max-width:767px){.current-card .current-kind{font-size:24px}.current-card h3{font-size:13px;margin-top:7px}}
+@media(max-width:767px){.current-card .current-kind{font-size:19.2px}.current-card h3{font-size:13px;margin-top:7px}}
 
 /* Keep navigation separators within the same edges as navigation content. */
 .review-header{border-bottom:0}.review-bar{border-bottom:1px solid #344451}
@@ -141,3 +141,5 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 /* Explicit card position makes a completed cycle visible. */
 .card-position{display:none}
 @media(max-width:767px){.card-position{display:block;position:absolute;right:46px;bottom:12px;font-size:11px;line-height:1.4;letter-spacing:.03em;color:var(--muted);font-variant-numeric:tabular-nums}}
+
+.current-card h3 small{font-size:.8em;font-weight:400;color:var(--muted)}
