@@ -39,13 +39,22 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 /* Interest chips are the routes into the work, without duplicate hero buttons. */
 .interest-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.interest-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:1px solid #62778d;border-radius:24px;color:#e0e9f2;background:transparent;font-size:14px;font-weight:550;text-decoration:none;line-height:1.4}.interest-links a:hover{background:#ffffff12;border-color:#a1b6ff;color:#fff}.interest-links a:focus-visible{outline:3px solid #a1b6ff;outline-offset:4px}.about{display:block}.about>div:first-child{width:100%;max-width:none}.about h2{font-size:clamp(24px,6.15vw,40px);line-height:1.2;letter-spacing:-.03em;width:100%;max-width:none;text-wrap:wrap}.about-copy{margin-top:24px;max-width:72ch}
 
-/* Yellow rectangular framing around the shared blue navigation highlight. */
-:root{--menu-outline:#ffd400;--menu-highlight-bg:#25334c;--menu-highlight-text:#c6d2ff}
-:root[data-theme=light]{--menu-outline:#7a6000;--menu-highlight-bg:#eaf0ff;--menu-highlight-text:#234edb}
-.review-links a,.mobile-navigation-links a{border-radius:5px}
-.review-links a:is(:hover,:focus,:active,.is-menu-pressed,[aria-current=page]),.mobile-navigation-links a:is(:hover,:focus,:active,.is-menu-pressed,[aria-current=page]){background:var(--menu-highlight-bg);color:var(--menu-highlight-text);box-shadow:inset 0 0 0 2px var(--menu-outline)}
-.review-links a:focus-visible,.mobile-navigation-links a:focus-visible{outline:2px solid var(--menu-outline);outline-offset:3px}
-.review-menu:is(:hover,:focus-visible,:active,.is-menu-pressed),.mobile-navigation-close:is(:hover,:focus-visible,:active,.is-menu-pressed){background:var(--menu-highlight-bg);color:var(--menu-highlight-text);box-shadow:inset 0 0 0 2px var(--menu-outline);border-color:transparent;border-radius:5px}
-.review-menu:focus-visible,.mobile-navigation-close:focus-visible{outline:2px solid var(--menu-outline);outline-offset:3px}
 
-.review-links a,.mobile-navigation-links a,.review-menu,.mobile-navigation-close{transition:background-color .15s ease,color .15s ease}
+/* Content-width desktop band and naturally flowing About copy. */
+.about-copy,.about-copy p{width:100%;max-width:none;text-wrap:wrap}
+@media(min-width:768px){.interest-band{width:min(1180px,calc(100% - 64px));margin-inline:auto;border-radius:12px}.interest-band>.interest-inner{width:100%;max-width:none;padding:28px}.about-copy{max-width:none}}
+
+/* Footer messages wrap only when the actual available width requires it. */
+:is(.portfolio-footer,.footer,.sarview-footer) .review-footer-callout{width:100%;max-width:none;white-space:normal;text-wrap:wrap;text-align:center}.portfolio-footer .colo-grid>div:first-child{width:100%;max-width:none}
+
+/* Navigation shares the Skills/Video Footage surface and full-width top rule. */
+:root{--menu-rule:#ffd400;--menu-surface:#17222d}:root[data-theme=light]{--menu-rule:#7a6000;--menu-surface:#fff}
+.review-links a,.mobile-navigation-links a,.review-menu,.mobile-navigation-close{position:relative;overflow:hidden;border-radius:6px;box-shadow:none;transition:background .2s ease}
+.review-links a::before,.mobile-navigation-links a::before,.review-menu::before,.mobile-navigation-close::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--menu-rule);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;pointer-events:none}
+.review-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]),.mobile-navigation-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]),.review-menu:is(:hover,:focus-visible,:active,.is-menu-pressed),.mobile-navigation-close:is(:hover,:focus-visible,:active,.is-menu-pressed){background:var(--menu-surface);box-shadow:none}
+.review-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page])::before,.mobile-navigation-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page])::before,.review-menu:is(:hover,:focus-visible,:active,.is-menu-pressed)::before,.mobile-navigation-close:is(:hover,:focus-visible,:active,.is-menu-pressed)::before{transform:scaleX(1)}
+.review-links a[aria-current=page],.mobile-navigation-links a[aria-current=page]{color:#a1b6ff}:root[data-theme=light] .review-links a[aria-current=page],:root[data-theme=light] .mobile-navigation-links a[aria-current=page]{color:#234edb}
+.review-links a:focus-visible,.mobile-navigation-links a:focus-visible,.review-menu:focus-visible,.mobile-navigation-close:focus-visible{outline:2px solid var(--menu-rule);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.review-links a,.mobile-navigation-links a,.review-menu,.mobile-navigation-close,.review-links a::before,.mobile-navigation-links a::before,.review-menu::before,.mobile-navigation-close::before{transition:none}}
+
+:root[data-theme=light] .review-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]),:root[data-theme=light] .mobile-navigation-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]){background:var(--menu-surface)}
