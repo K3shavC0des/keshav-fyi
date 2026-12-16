@@ -83,7 +83,7 @@ function prepareSphereTexture(){
     const [x,y]=mapPoint(lon,lat);textureContext.font=`600 ${name==='CANADA'?24:20}px Arial, sans-serif`;
     textureContext.strokeText(name,x,y);textureContext.fillStyle=blend<.5?'#edf2f7':'#173d4a';textureContext.fillText(name,x,y);
   }
-  // Identity is anchored beside the Kingston marker, with the full university below.
+  // Keep the university north of the name beside the Kingston, Canada marker.
   const [kx,ky]=mapPoint(kingston.lon,kingston.lat);
   textureContext.fillStyle=`rgb(${rgbAccent})`;
   textureContext.beginPath();textureContext.arc(kx,ky,5,0,Math.PI*2);textureContext.fill();
@@ -91,11 +91,11 @@ function prepareSphereTexture(){
   textureContext.beginPath();textureContext.moveTo(kx-6,ky);textureContext.lineTo(kx-26,ky);textureContext.stroke();
   textureContext.strokeStyle=ocean;textureContext.lineWidth=9;
   textureContext.font='700 80px Arial, sans-serif';
-  textureContext.strokeText('Keshav',kx-70,ky-30);
-  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',kx-70,ky-30);
+  textureContext.strokeText('Keshav',kx-70,ky+40);
+  textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',kx-70,ky+40);
   textureContext.font='600 30px Arial, sans-serif';
-  textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-70,ky+36,190);
-  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-70,ky+36,190);
+  textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-70,ky-40,190);
+  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-70,ky-40,190);
   texturePixels=textureContext.getImageData(0,0,1024,512).data;
 }
 function drawSphere(){
