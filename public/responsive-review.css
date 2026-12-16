@@ -90,3 +90,8 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 .current-card h3{font-size:14px;font-weight:500;line-height:1.4;margin:10px 0 6px;color:var(--ink)}
 .current-context{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 8px}
 @media(max-width:767px){.current-card .current-kind{font-size:15px}.current-card h3{font-size:13px;margin-top:7px}}
+
+/* Keep navigation separators within the same edges as navigation content. */
+.review-header{border-bottom:0}.review-bar{border-bottom:1px solid #344451}
+:root[data-theme=light] .review-bar{border-bottom-color:#dbe1e8}
+.review-header .reg{display:none}
