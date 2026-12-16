@@ -143,3 +143,32 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 @media(max-width:767px){.card-position{display:block;position:absolute;right:46px;bottom:12px;font-size:11px;line-height:1.4;letter-spacing:.03em;color:var(--muted);font-variant-numeric:tabular-nums}}
 
 .current-card h3 small{font-size:.8em;font-weight:400;color:var(--muted)}
+
+/* Compact footer proposal: clear separation, horizontal contacts, one utility row. */
+:is(.portfolio-footer,.footer,.sarview-footer){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:18px;row-gap:6px;padding-top:22px;padding-bottom:max(18px,env(safe-area-inset-bottom));text-align:center}
+.portfolio-footer>.in{display:contents}
+.portfolio-footer .colo-grid{flex:0 0 100%;width:100%;gap:8px}
+:is(.portfolio-footer,.footer,.sarview-footer) .review-footer-callout{font-size:clamp(19px,2vw,24px);line-height:1.4;margin:0 auto 8px;width:100%;flex:0 0 100%}
+.portfolio-footer .portfolio-contact{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 20px;width:100%;border:0;padding:0;margin:0}
+.portfolio-footer .portfolio-contact a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;border:0;padding:0;gap:0}
+.portfolio-footer .portfolio-contact a span:first-child{min-width:0;color:inherit}
+.portfolio-footer .portfolio-contact a span+span{display:none}
+.portfolio-footer .fnav{margin:0;gap:4px 16px;justify-content:center;align-items:center;font-size:10px}
+.portfolio-footer .fnav a{display:inline-flex;align-items:center;min-height:44px}
+:is(.portfolio-footer,.footer,.sarview-footer) .appearance-trigger{display:inline-flex;align-items:center;justify-content:center;margin:0;min-height:44px;padding:6px;font-size:12px;width:auto}
+.footer{gap:6px 18px}.footer>div{flex:0 0 100%;width:100%}.footer nav{width:auto;gap:14px;align-items:center}.footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.footer p{font-size:12px}.footer small{font-size:11px}.sarview-footer>a{min-height:44px;font-size:13px}
+@media(max-width:600px){.portfolio-footer .fnav{gap:0 12px}.portfolio-footer{column-gap:10px}.portfolio-footer .portfolio-contact{gap:0 20px}}
+
+/* Use the footer width for clear, two-line contact destinations. */
+.portfolio-footer .portfolio-contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:1180px;gap:0;margin-top:10px}
+.portfolio-footer .portfolio-contact a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:6px 12px;min-height:60px;border:0;border-left:1px solid #344451;min-width:0;text-align:center}
+.portfolio-footer .portfolio-contact a:first-child{border-left:0}
+.portfolio-footer .portfolio-contact a span:first-child{font-size:13px;color:inherit;font-weight:500}
+.portfolio-footer .portfolio-contact a span+span{display:block;font-size:12px;line-height:1.5;color:#aebdcb;overflow-wrap:anywhere}
+.portfolio-footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+:root[data-theme=light] .portfolio-footer .portfolio-contact a{border-color:#c3cbd4}
+:root[data-theme=light] .portfolio-footer .portfolio-contact a span+span{color:#52616e}
+@media(max-width:600px){.portfolio-footer .portfolio-contact{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.portfolio-footer .portfolio-contact a:nth-child(odd){border-left:0}}
+/* Keep the main navigation visible while scrolling. */
+.review-header{position:sticky;top:0;z-index:80}

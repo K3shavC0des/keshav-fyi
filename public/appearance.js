@@ -1,7 +1,7 @@
 (()=>{
  const root=document.documentElement;root.dataset.theme='dark';const footer=document.querySelector('footer');if(!footer)return;
  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
- const trigger=node('button','appearance-trigger','Appearance');trigger.type='button';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','appearance-settings');footer.append(trigger);
+ const trigger=node('button','appearance-trigger');trigger.setAttribute('aria-label','Appearance');trigger.title='Appearance';trigger.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>';trigger.type='button';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','appearance-settings');document.body.append(trigger);
  const dialog=node('dialog','appearance-dialog');dialog.id='appearance-settings';dialog.setAttribute('aria-labelledby','appearance-title');
  const top=node('div','appearance-top'),title=node('h2','','Appearance');title.id='appearance-title';const close=node('button','appearance-close','×');close.type='button';close.setAttribute('aria-label','Close appearance settings');top.append(title,close);
  const subtitle=node('p','appearance-description','Choose a background for this page.'),fieldset=node('fieldset','appearance-options');fieldset.append(node('legend','appearance-legend','Theme'));
