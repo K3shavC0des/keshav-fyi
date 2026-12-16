@@ -58,3 +58,6 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 @media(prefers-reduced-motion:reduce){.review-links a,.mobile-navigation-links a,.review-menu,.mobile-navigation-close,.review-links a::before,.mobile-navigation-links a::before,.review-menu::before,.mobile-navigation-close::before{transition:none}}
 
 :root[data-theme=light] .review-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]),:root[data-theme=light] .mobile-navigation-links a:is(:hover,:focus-visible,:active,.is-menu-pressed,[aria-current=page]){background:var(--menu-surface)}
+
+/* A concise gold punch line beneath the main headline. */
+.hero-punchline{color:#ffd400;font-size:clamp(16px,1.55vw,22px);line-height:1.5;font-weight:400;margin:18px 0 0;max-width:100%;text-wrap:balance}:root[data-theme=light] .hero-punchline{color:#7a6000}
