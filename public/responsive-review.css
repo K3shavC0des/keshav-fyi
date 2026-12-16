@@ -137,3 +137,7 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 
 /* Four-direction swipe gestures are confined to the card surface. */
 @media(max-width:767px){.current-grid .current-card{touch-action:none}}
+
+/* Explicit card position makes a completed cycle visible. */
+.card-position{display:none}
+@media(max-width:767px){.card-position{display:block;position:absolute;right:46px;bottom:12px;font-size:11px;line-height:1.4;letter-spacing:.03em;color:var(--muted);font-variant-numeric:tabular-nums}}
