@@ -277,3 +277,6 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 /* Softer depth keeps the name prominent without heavy extrusion. */
 .opening-copy .intro-name{font-weight:700;text-shadow:0 1px 0 #b8c8ef,0 2px 0 #435e95,0 3px 7px #0003}
 :root[data-theme=light] .opening-copy .intro-name{text-shadow:0 1px 0 #b8c8ef,0 2px 0 #435e95,0 3px 6px #17232d22}
+
+/* A brief breath before the opening starts on mobile browsers. */
+.intro-pending .opening-copy h1{animation-delay:.25s}

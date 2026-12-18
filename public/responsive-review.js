@@ -69,8 +69,8 @@
  const timers=[];
  function finish(){root.classList.remove('intro-pending','intro-punch','intro-identity','intro-leaving');timers.forEach(clearTimeout);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,finish,true);}
  for(const name of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(name,finish,{capture:true,passive:true});
- timers.push(setTimeout(()=>root.classList.add('intro-punch'),2304));
- timers.push(setTimeout(()=>root.classList.add('intro-identity'),5126));
- timers.push(setTimeout(()=>root.classList.add('intro-leaving'),9806));
- timers.push(setTimeout(finish,11570));
+ timers.push(setTimeout(()=>root.classList.add('intro-punch'),2554));
+ timers.push(setTimeout(()=>root.classList.add('intro-identity'),5376));
+ timers.push(setTimeout(()=>root.classList.add('intro-leaving'),10056));
+ timers.push(setTimeout(finish,11820));
 })();
