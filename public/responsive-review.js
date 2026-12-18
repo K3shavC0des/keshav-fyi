@@ -61,6 +61,19 @@
    const width=measuring.measureText(item.textContent).width+spacing*100*(item.textContent.length-1);
    const target=selector==='.intro-name'?.8:.48;
    item.style.fontSize=`${innerWidth*target/width*100}px`;
+   if(selector==='.intro-name'){
+    const fontSize=parseFloat(item.style.fontSize),parent=item.parentElement;
+    parent.style.setProperty('--name-optical-inset',`${fontSize*.12}px`);
+    const unit=fontSize/100,tracking=-.03*fontSize;
+    const full=measuring.measureText('Keshav'),h=measuring.measureText('h'),a=measuring.measureText('a');
+    const textWidth=full.width*unit+tracking*5;
+    const prefixWidth=measuring.measureText('Kesh').width*unit+tracking*4;
+    const baseline=(fontSize-(full.fontBoundingBoxAscent+full.fontBoundingBoxDescent)*unit)/2+full.fontBoundingBoxAscent*unit;
+    parent.style.setProperty('--intro-arrow-left',`${(innerWidth*.9-textWidth)/2+prefixWidth}px`);
+    parent.style.setProperty('--intro-arrow-top',`${baseline-h.actualBoundingBoxAscent*unit}px`);
+    parent.style.setProperty('--intro-arrow-width',`${measuring.measureText('av').width*unit+tracking}px`);
+    parent.style.setProperty('--intro-arrow-height',`${Math.max(4,(h.actualBoundingBoxAscent-a.actualBoundingBoxAscent)*unit)}px`);
+   }
   }
  }
  fitIdentity();document.fonts.ready.then(fitIdentity);window.addEventListener('resize',fitIdentity);
@@ -106,6 +119,8 @@
   ],{duration,easing:'linear',fill:'forwards'}));
   handoffAnimations.push(curve.animate([{opacity:0,offset:0},{opacity:0,offset:.55},{opacity:.8,offset:.8},{opacity:0,offset:1}],{duration,easing,fill:'forwards'}));
   handoffAnimations.push(affiliation.animate([{opacity:1},{opacity:0}],{duration:1800,fill:'forwards'}));
+  const arrow=name.querySelector('.intro-arrow-row');
+  if(arrow)handoffAnimations.push(arrow.animate([{opacity:1},{opacity:0}],{duration:1000,easing:'ease-out',fill:'forwards'}));
   // One clock and completion signal avoid a timer cutting off a delayed frame.
   const startTime=document.timeline.currentTime;
   handoffAnimations.forEach(animation=>{animation.startTime=startTime;});
@@ -114,5 +129,5 @@
   });
 
  }
- timers.push(setTimeout(revealGlobe,10056));
+ timers.push(setTimeout(revealGlobe,11576));
 })();

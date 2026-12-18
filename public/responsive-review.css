@@ -312,3 +312,37 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 
 /* iPhone Plus rendering test: no ancestor blur or perspective handoff. */
 .intro-pending.intro-leaving main{animation:none;filter:none;transform-origin:50% 20%}
+
+/* Tuck the affiliation beneath the right edge of the fitted name. */
+.opening-copy .intro-name{line-height:1}
+.opening-copy .intro-affiliation{width:80vw;max-width:none;margin:0 auto;text-align:right;line-height:1.15}
+
+/* Optical alignment follows the lower tip of the final v, rather than its top edge. */
+.opening-copy .intro-affiliation{box-sizing:border-box;padding-right:var(--name-optical-inset,6px)}
+.intro-identity .intro-affiliation{animation:intro-affiliation-reveal .8s ease 4s both}
+@media(prefers-reduced-motion:reduce){.intro-identity .intro-affiliation{animation:none}}
+
+/* Name-width red bar: white right arrow, tucked under the final letters. */
+.intro-arrow-row{display:flex;justify-content:flex-end;box-sizing:border-box;width:80vw;margin:0 auto;padding-right:var(--name-optical-inset,6px);opacity:0}
+.intro-arrow-bar{display:flex;align-items:center;justify-content:center;width:var(--intro-arrow-width,70px);height:var(--intro-arrow-height,18px);background:#d62839}
+.intro-arrow-bar svg{width:60%;height:65%;display:block}
+.intro-identity .intro-arrow-row{animation:intro-affiliation-reveal .8s ease 4s both}
+.opening-copy .intro-affiliation{margin-top:2px}
+@media(prefers-reduced-motion:reduce){.intro-identity .intro-arrow-row{animation:none}}
+
+/* Fit the bar into the ascender space directly above the final av. */
+.intro-arrow-row{position:absolute;left:var(--intro-arrow-left);top:var(--intro-arrow-top);width:var(--intro-arrow-width);height:var(--intro-arrow-height);padding:0;margin:0;pointer-events:none}
+.intro-arrow-bar{width:100%;height:100%}
+.intro-arrow-bar svg{width:80%;height:80%}
+
+.intro-arrow-bar svg{width:94%;height:88%}
+
+/* Keep the right edge fixed while trimming 10% from the bar's left. */
+.opening-copy .intro-name{position:relative}
+.intro-arrow-row{left:calc(var(--intro-arrow-left) + var(--intro-arrow-width) * .1);width:calc(var(--intro-arrow-width) * .9)}
+
+/* Enter with the name; the exit fade is timed separately. */
+.opening-copy .intro-name .intro-arrow-row{opacity:1;animation:none}
+
+/* Nudge the affiliation slightly left beneath the name. */
+.opening-copy .intro-affiliation{padding-right:calc(var(--name-optical-inset,6px) + 8px)}

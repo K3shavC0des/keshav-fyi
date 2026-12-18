@@ -146,9 +146,9 @@ function prepareSphereTexture(){
   maskContext.strokeText('Keshav',kx-70,ky+40);maskContext.fillText('Keshav',kx-70,ky+40);
   nameMaskPixels=maskContext.getImageData(0,0,1024,512).data;
 
-  textureContext.font='600 36px Arial, sans-serif';
-  textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-70,ky-40,228);
-  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-70,ky-40,228);
+  textureContext.font='600 39.6px Arial, sans-serif';
+  textureContext.lineWidth=6;textureContext.strokeText('Queen’s',kx-70,ky-10,228);
+  textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s',kx-70,ky-10,228);
   texturePixels=textureContext.getImageData(0,0,1024,512).data;
 }
 function drawSphere(){
