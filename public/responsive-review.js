@@ -48,13 +48,29 @@
  mobile.addEventListener('change',()=>select(active));select(0);
 })();
 
-// First-visit intro: never replay on history refreshes; gestures skip immediately.
+// First-visit opening: headline, punch line, identity, then the globe.
 (()=>{
- const root=document.documentElement;if(!root.classList.contains('intro-pending'))return;
+ const root=document.documentElement;
+ // Fit both identity lines to 80% of the available screen width.
+ const measuring=document.createElement('canvas').getContext('2d');
+ function fitIdentity(){
+  for(const selector of ['.intro-name','.intro-affiliation']){
+   const item=document.querySelector(selector);if(!item)continue;
+   const style=getComputedStyle(item),spacing=selector==='.intro-name'?-.03:.04;
+   measuring.font=`${style.fontWeight} 100px ${style.fontFamily}`;
+   const width=measuring.measureText(item.textContent).width+spacing*100*(item.textContent.length-1);
+   const target=selector==='.intro-name'?.8:.48;
+   item.style.fontSize=`${innerWidth*target/width*100}px`;
+  }
+ }
+ fitIdentity();document.fonts.ready.then(fitIdentity);window.addEventListener('resize',fitIdentity);
+ if(!root.classList.contains('intro-pending'))return;
  try{sessionStorage.setItem('keshav-intro-seen','1')}catch{}
- let done=false,timer;
- function finish(){root.classList.remove('intro-pending','intro-leaving');clearTimeout(timer);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,skip,true);}
- function skip(){done=true;finish();}
- for(const name of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(name,skip,{capture:true,passive:true});
- timer=setTimeout(()=>{if(done)return;root.classList.add('intro-leaving');timer=setTimeout(finish,2450)},5600);
+ const timers=[];
+ function finish(){root.classList.remove('intro-pending','intro-punch','intro-identity','intro-leaving');timers.forEach(clearTimeout);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,finish,true);}
+ for(const name of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(name,finish,{capture:true,passive:true});
+ timers.push(setTimeout(()=>root.classList.add('intro-punch'),2304));
+ timers.push(setTimeout(()=>root.classList.add('intro-identity'),5126));
+ timers.push(setTimeout(()=>root.classList.add('intro-leaving'),9806));
+ timers.push(setTimeout(finish,11570));
 })();

@@ -94,10 +94,37 @@ function prepareSphereTexture(){
   }
   // A few large-country names give orientation as other continents turn into view.
   textureContext.textAlign='center';textureContext.textBaseline='middle';
-  const labels=[['CANADA',-80,70],['U.S.A.',-107,37],['BRAZIL',-53,-10],['RUSSIA',95,62],['CHINA',103,35],['INDIA',79,23],['AUSTRALIA',134,-25]];
+  const labels=[['CANADA',-80,70],['U.S.A.',-107,37],['BRAZIL',-53,-10],['RUSSIA',95,62],['CHINA',103,35],['भारत',79,23],['AUSTRALIA',134,-25]];
   textureContext.strokeStyle=ocean;textureContext.lineJoin='round';textureContext.lineWidth=4;
   for(const [name,lon,lat]of labels){
-    const [x,y]=mapPoint(lon,lat);textureContext.font=`600 ${name==='CANADA'?24:20}px Arial, sans-serif`;
+    let [x,y]=mapPoint(lon,lat);textureContext.font=`600 ${name==='CANADA'?24:20}px Arial, sans-serif`;
+    textureContext.textBaseline='middle';
+    if(name==='भारत'){
+      const india=globeCountries.find(country=>country.name==='India');
+      if(india){
+        const polygons=india.type==='Polygon'?[india.coordinates]:india.coordinates;
+        const points=polygons.flatMap(polygon=>polygon.flatMap(ring=>ring.map(point=>mapPoint(...point))));
+        x=(Math.min(...points.map(p=>p[0]))+Math.max(...points.map(p=>p[0])))/2;
+        y=(Math.min(...points.map(p=>p[1]))+Math.max(...points.map(p=>p[1])))/2;
+        // Centre within the widest land segment at the label's latitude.
+        // The northeast and offshore islands should not pull it sideways.
+        let widest=0;
+        for(const polygon of polygons){
+          const ring=polygon[0].map(point=>mapPoint(...point)),crossings=[];
+          for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+            const a=ring[j],b=ring[i];
+            if((a[1]>y)!==(b[1]>y))crossings.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]));
+          }
+          crossings.sort((a,b)=>a-b);
+          for(let i=0;i+1<crossings.length;i+=2){const width=crossings[i+1]-crossings[i];if(width>widest){widest=width;x=(crossings[i]+crossings[i+1])/2;}}
+        }
+      }
+      textureContext.font='600 20px "Noto Sans Devanagari", "Devanagari Sangam MN", "Kohinoor Devanagari", sans-serif';
+      textureContext.textBaseline='alphabetic';
+      const metrics=textureContext.measureText(name);
+      x+=(metrics.actualBoundingBoxLeft-metrics.actualBoundingBoxRight)/2;
+      y+=(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2;
+    }
     textureContext.strokeText(name,x,y);textureContext.fillStyle=blend<.5?'#edf2f7':'#173d4a';textureContext.fillText(name,x,y);
   }
   // Keep the university north of the name beside the Kingston, Canada marker.

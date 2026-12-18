@@ -1,0 +1,8 @@
+Globe map credits
+
+World outline: Natural Earth (public domain).
+India outline: DataMeet maps, india-soi.geojson, sourced from Survey of India state maps; CC BY 4.0. Simplified for this illustrative globe.
+Source: https://github.com/datameet/maps/blob/master/Country/india-soi.geojson
+License: https://creativecommons.org/licenses/by/4.0/
+
+The India outline follows India’s claimed territorial extent, including disputed areas of Kashmir. It does not depict current administration or resolve competing territorial claims. The globe is an illustration, not a boundary reference.
