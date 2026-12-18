@@ -13,6 +13,7 @@ const sphereTexture=document.createElement('canvas');
 sphereTexture.width=1024;sphereTexture.height=512;
 const textureContext=sphereTexture.getContext('2d',{willReadFrequently:true});
 let texturePixels=null;
+let nameMaskPixels=null,nameSnapshot=null;
 let sphereFrame=0;
 let textureKey='';
 let globeCountries=[];
@@ -137,6 +138,14 @@ function prepareSphereTexture(){
   textureContext.font='700 80px Arial, sans-serif';
   textureContext.strokeText('Keshav',kx-70,ky+40);
   textureContext.fillStyle=`rgb(${rgbInk})`;textureContext.fillText('Keshav',kx-70,ky+40);
+  // Capture the same lettering separately so the opening can blend into its exact projection.
+  const mask=document.createElement('canvas');mask.width=1024;mask.height=512;
+  const maskContext=mask.getContext('2d');maskContext.font='700 80px Arial, sans-serif';
+  maskContext.textAlign='center';maskContext.textBaseline=textureContext.textBaseline;
+  maskContext.fillStyle='#fff';maskContext.strokeStyle='#fff';maskContext.lineWidth=9;
+  maskContext.strokeText('Keshav',kx-70,ky+40);maskContext.fillText('Keshav',kx-70,ky+40);
+  nameMaskPixels=maskContext.getImageData(0,0,1024,512).data;
+
   textureContext.font='600 36px Arial, sans-serif';
   textureContext.lineWidth=6;textureContext.strokeText('Queen’s University',kx-70,ky-40,228);
   textureContext.fillStyle=`rgb(${rgbAccent})`;textureContext.fillText('Queen’s University',kx-70,ky-40,228);
@@ -148,6 +157,8 @@ function drawSphere(){
   prepareSphereTexture();
   const size=sphereCanvas.width,radius=size/2-2;
   const pixels=sphereContext.createImageData(size,size);
+  const namePixels=document.documentElement.classList.contains('intro-pending')?sphereContext.createImageData(size,size):null;
+  const nameBounds={left:size,top:size,right:0,bottom:0};
   const angle=Math.PI/180;
   const cx=Math.cos(orientation.pitch*angle),sx=Math.sin(orientation.pitch*angle);
   const cy=Math.cos(orientation.yaw*angle),sy=Math.sin(orientation.yaw*angle);
@@ -175,10 +186,21 @@ function drawSphere(){
     const i=(py*size+px)*4;
     for(let c=0;c<3;c++)pixels.data[i+c]=Math.min(255,texturePixels[ti+c]*light+shine);
     pixels.data[i+3]=Math.min(255,Math.max(0,(1-Math.sqrt(r2))*radius*255));
+    if(namePixels&&nameMaskPixels?.[ti+3]){
+      namePixels.data.set(pixels.data.subarray(i,i+4),i);
+      namePixels.data[i+3]=pixels.data[i+3]*nameMaskPixels[ti+3]/255;
+      nameBounds.left=Math.min(nameBounds.left,px);nameBounds.right=Math.max(nameBounds.right,px+1);
+      nameBounds.top=Math.min(nameBounds.top,py);nameBounds.bottom=Math.max(nameBounds.bottom,py+1);
+    }
   }
   sphereContext.putImageData(pixels,0,0);
+  if(namePixels&&nameBounds.right>nameBounds.left){
+    const image=document.createElement('canvas');image.width=size;image.height=size;
+    image.getContext('2d').putImageData(namePixels,0,0);nameSnapshot={canvas:image,bounds:nameBounds,size};
+  }
   orbit.classList.add('sphere-ready');
 }
+window.getKeshavGlobeName=()=>nameSnapshot?{image:nameSnapshot.canvas.toDataURL(),bounds:nameSnapshot.bounds,size:nameSnapshot.size}:null;
 function scheduleSphere(){if(!sphereFrame)sphereFrame=requestAnimationFrame(drawSphere);}
 new MutationObserver(scheduleSphere).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});
 

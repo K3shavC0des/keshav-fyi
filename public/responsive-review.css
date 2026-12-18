@@ -227,7 +227,7 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 .intro-identity .opening-copy h1{opacity:0;filter:blur(2px)}
 .intro-identity .opening-copy .hero-punchline{opacity:0;transform:translateY(-6px);transition-duration:0.864s}
 .intro-identity .opening-copy .eyebrow{opacity:1;transition-delay:0.864s}
-@keyframes headline-emerge{from{opacity:0;transform:scale(.72) translateY(18px);filter:blur(5px)}to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+@keyframes headline-emerge{from{opacity:0;transform:scale(.72);filter:blur(5px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.intro-pending .opening-copy h1{animation:none}}
 
 /* Let the name settle, then remain still long enough to read and remember. */
@@ -280,3 +280,29 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 
 /* A brief breath before the opening starts on mobile browsers. */
 .intro-pending .opening-copy h1{animation-delay:.25s}
+
+/* The globe-led page advances from depth, echoing the identity reveal. */
+.intro-pending.intro-leaving main{transform-origin:50% 20%;animation:globe-page-advance 3.96s cubic-bezier(.2,.6,.3,1) both}
+@keyframes globe-page-advance{
+ from{opacity:0;transform:perspective(900px) translateZ(-160px) scale(.82);filter:blur(3px)}
+ to{opacity:1;transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){.intro-pending.intro-leaving main{animation:none}}
+
+/* Keep the headline stationary; connect the identity exit to the globe entrance. */
+.intro-identity .opening-copy h1{transform:scale(.93);transform-origin:center}
+.intro-identity .opening-copy .hero-punchline{transform:scale(.93);transform-origin:center}
+.intro-pending.intro-leaving .opening-intro{opacity:1;background:transparent;transition:none}
+.intro-pending.intro-leaving .opening-copy{transform:none;filter:none;opacity:1;transition:none}
+.intro-pending.intro-leaving .opening-copy .eyebrow{opacity:1}
+
+/* Reserve the punch-line row before its reveal so centring never shifts. */
+.opening-copy .hero-punchline[hidden]{display:block!important;visibility:hidden}
+
+/* A calmer handoff with an intermediate curved given name. */
+.intro-pending.intro-leaving main{animation-duration:8s;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+.name-globe-curve{position:fixed;overflow:visible;pointer-events:none;opacity:0}
+.name-globe-curve text{fill:#edf2f7;font:600 29px Arial,sans-serif;letter-spacing:-1px}
+@media(prefers-reduced-motion:reduce){.intro-pending.intro-leaving main{animation:none}}
+
+.opening-intro{overflow:hidden}

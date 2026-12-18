@@ -65,12 +65,45 @@
  }
  fitIdentity();document.fonts.ready.then(fitIdentity);window.addEventListener('resize',fitIdentity);
  if(!root.classList.contains('intro-pending'))return;
+ const opening=document.querySelector('.opening-intro');
+ opening.hidden=false;
+ const identity=opening.querySelector('.eyebrow'),punch=opening.querySelector('.hero-punchline');
  try{sessionStorage.setItem('keshav-intro-seen','1')}catch{}
- const timers=[];
- function finish(){root.classList.remove('intro-pending','intro-punch','intro-identity','intro-leaving');timers.forEach(clearTimeout);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,finish,true);}
+ const timers=[],handoffAnimations=[];
+ function finish(){handoffAnimations.forEach(animation=>animation.cancel());opening.querySelector('.name-globe-curve')?.remove();opening.hidden=true;root.classList.remove('intro-pending','intro-punch','intro-identity','intro-leaving');timers.forEach(clearTimeout);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,finish,true);}
  for(const name of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(name,finish,{capture:true,passive:true});
- timers.push(setTimeout(()=>root.classList.add('intro-punch'),2554));
- timers.push(setTimeout(()=>root.classList.add('intro-identity'),5376));
- timers.push(setTimeout(()=>root.classList.add('intro-leaving'),10056));
- timers.push(setTimeout(finish,11820));
+ timers.push(setTimeout(()=>{punch.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(root.classList.contains('intro-pending'))root.classList.add('intro-punch')}))},2554));
+ timers.push(setTimeout(()=>{identity.hidden=false;root.classList.add('intro-identity')},5376));
+ function revealGlobe(){
+  const name=opening.querySelector('.intro-name'),affiliation=opening.querySelector('.intro-affiliation');
+  const globe=document.querySelector('.orbit .core');
+  const from=name.getBoundingClientRect(),target=globe.getBoundingClientRect();
+  const snapshot=window.getKeshavGlobeName?.();
+  const given=name.firstElementChild.getBoundingClientRect();
+  name.style.transformOrigin=`${given.left-from.left+given.width/2}px ${given.top-from.top+given.height/2}px`;
+  const bounds=snapshot?.bounds,unit=snapshot?.size||1;
+  const destinationX=target.left+target.width*(bounds?(bounds.left+bounds.right)/2/unit:.5);
+  const destinationY=target.top+target.height*(bounds?(bounds.top+bounds.bottom)/2/unit:.62);
+  const dx=destinationX-(given.left+given.width/2),dy=destinationY-(given.top+given.height/2);
+  const centreDx=innerWidth/2-(given.left+given.width/2);
+  const scale=target.width*(bounds?(bounds.right-bounds.left)/unit:.52)/given.width;
+  root.classList.add('intro-leaving');
+  const curve=snapshot?document.createElement('img'):document.createElementNS('http://www.w3.org/2000/svg','svg');
+  curve.setAttribute('aria-hidden','true');curve.classList.add('name-globe-curve');
+  curve.style.cssText=`left:${target.left}px;top:${target.top}px;width:${target.width}px;height:${target.height}px`;
+  if(snapshot){curve.src=snapshot.image;curve.alt='';}
+  else{curve.setAttribute('viewBox','0 0 190 190');curve.innerHTML='<defs><path id="intro-globe-name-path" d="M 38 111 Q 95 139 152 111"/></defs><text text-anchor="middle"><textPath href="#intro-globe-name-path" startOffset="50%">Keshav</textPath></text>';}
+  opening.append(curve);
+  const duration=8000,easing='cubic-bezier(.45,0,.55,1)';
+  handoffAnimations.push(name.animate([
+   {transform:'translate(0,0) scale(1)',opacity:1,filter:'blur(0)'},
+   {transform:`translate(${centreDx+(dx-centreDx)*.8}px,${dy*.8}px) scale(${1+(scale-1)*.8})`,opacity:.65,filter:'blur(0)',offset:.8},
+   {transform:`translate(${dx}px,${dy}px) scale(${scale})`,opacity:0,filter:'blur(.5px)'}
+  ],{duration,easing:'linear',fill:'forwards'}));
+  handoffAnimations.push(curve.animate([{opacity:0,offset:0},{opacity:0,offset:.55},{opacity:.8,offset:.8},{opacity:0,offset:1}],{duration,easing,fill:'forwards'}));
+  handoffAnimations.push(affiliation.animate([{opacity:1},{opacity:0}],{duration:1800,fill:'forwards'}));
+
+ }
+ timers.push(setTimeout(revealGlobe,10056));
+ timers.push(setTimeout(finish,18096));
 })();
