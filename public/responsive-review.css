@@ -75,9 +75,9 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 @media(max-width:767px){.hero-copy{text-align:center}.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-punchline{margin-inline:auto}}
 
 /* Enlarge the entire orbit illustration proportionally. */
-.orbit-interactive .orbit{--orbit-scale:.737;height:302.5px}
-@media(min-width:768px){.orbit-interactive .orbit{--orbit-scale:1.056;height:412.5px}}
-@media(max-width:380px){.orbit-interactive .orbit{--orbit-scale:.671;height:286px}}
+.orbit-interactive .orbit{--orbit-scale:.8844;height:363px}
+@media(min-width:768px){.orbit-interactive .orbit{--orbit-scale:1.2672;height:495px}}
+@media(max-width:380px){.orbit-interactive .orbit{--orbit-scale:.8052;height:343.2px}}
 
 /* Keep Portfolio prominent without an oversized orbit label. */
 .orbit-scene a.orbit-label.label-portfolio{font-size:13px;min-height:36px;padding:4px 8px;font-weight:600}
@@ -202,3 +202,18 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
  .card-position{bottom:16px}
  .card-swipe-cue{bottom:13px}
 }
+
+/* Reversible alternative: brief first-visit opening, then globe-first content. */
+.opening-intro{display:none}.hero-copy{display:none}.hero{display:block}.orbit-interactive{max-width:520px;margin-inline:auto}
+.intro-pending .opening-intro{display:flex;position:fixed;inset:0;z-index:150;background:var(--bg);align-items:center;justify-content:center;padding:24px;text-align:center;pointer-events:none}
+.opening-copy{max-width:1000px}.opening-copy .eyebrow{font-size:11px;letter-spacing:1.3px;margin-bottom:16px}.opening-copy h1{font-size:clamp(34px,4.3vw,60px);line-height:1.1;letter-spacing:-.04em;margin:0}.opening-copy h1 span{color:var(--blue)}.opening-copy .hero-punchline{margin:18px auto 0}
+.intro-pending:not(.intro-leaving) .review-header,.intro-pending:not(.intro-leaving) main,.intro-pending:not(.intro-leaving) footer,.intro-pending:not(.intro-leaving) .appearance-trigger{visibility:hidden}
+.intro-pending.intro-leaving .opening-intro{opacity:0;transition:opacity 2.4s ease}
+.intro-pending.intro-leaving .opening-copy{transform:translateY(-8px);filter:blur(3px);opacity:0;transition:transform 2.4s ease,filter 2.4s ease,opacity 2.4s ease}
+@media(max-width:380px){.opening-copy h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.opening-intro{display:none!important}.intro-pending main,.intro-pending .review-header,.intro-pending footer{visibility:visible!important}}
+
+/* Gentle dissolve reveals the content beneath the opening. */
+.intro-pending.intro-leaving main,.intro-pending.intro-leaving .review-header{animation:intro-content-dissolve 2.4s ease both}
+@keyframes intro-content-dissolve{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.intro-pending.intro-leaving main,.intro-pending.intro-leaving .review-header{animation:none}}

@@ -47,3 +47,14 @@
  row.addEventListener('touchcancel',()=>{start=null;},{passive:true});row.addEventListener('click',e=>{if(swiped||busy){e.preventDefault();e.stopPropagation();}},true);
  mobile.addEventListener('change',()=>select(active));select(0);
 })();
+
+// First-visit intro: never replay on history refreshes; gestures skip immediately.
+(()=>{
+ const root=document.documentElement;if(!root.classList.contains('intro-pending'))return;
+ try{sessionStorage.setItem('keshav-intro-seen','1')}catch{}
+ let done=false,timer;
+ function finish(){root.classList.remove('intro-pending','intro-leaving');clearTimeout(timer);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,skip,true);}
+ function skip(){done=true;finish();}
+ for(const name of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(name,skip,{capture:true,passive:true});
+ timer=setTimeout(()=>{if(done)return;root.classList.add('intro-leaving');timer=setTimeout(finish,2450)},5600);
+})();

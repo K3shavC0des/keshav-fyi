@@ -59,7 +59,6 @@ function prepareSphereTexture(){
   textureKey=key;
   const ocean=colorBetween([18,48,70],[185,217,233],blend);
   const land=colorBetween([89,133,125],[125,169,135],blend);
-  const canada=colorBetween([159,187,139],[85,139,101],blend);
   const border=colorBetween([28,67,74],[65,112,111],blend);
   textureContext.fillStyle=ocean;textureContext.fillRect(0,0,1024,512);
   // Latitude/longitude grid underneath land shapes.
@@ -69,10 +68,28 @@ function prepareSphereTexture(){
   for(let lat=-60;lat<=60;lat+=30){const [,y]=mapPoint(0,lat);textureContext.beginPath();textureContext.moveTo(0,y);textureContext.lineTo(1024,y);textureContext.stroke();}
   textureContext.lineWidth=1.3;textureContext.strokeStyle=border;
   for(const country of globeCountries){
-    textureContext.fillStyle=country.name==='Canada'?canada:land;
+    textureContext.fillStyle=land;
     const polygons=country.type==='Polygon'?[country.coordinates]:country.coordinates;
+    const flagged=country.name==='Canada'||country.name==='India';
+    const points=flagged?polygons.flatMap(p=>p.flatMap(r=>r.map(c=>mapPoint(...c)))):[];
+    const left=flagged?Math.min(...points.map(p=>p[0])):0,right=flagged?Math.max(...points.map(p=>p[0])):0;
+    const top=flagged?Math.min(...points.map(p=>p[1])):0,bottom=flagged?Math.max(...points.map(p=>p[1])):0;
     for(const polygon of polygons)for(const offset of [-1024,0,1024]){
-      traceCountryPolygon(polygon,offset);textureContext.fill('evenodd');textureContext.stroke();
+      traceCountryPolygon(polygon,offset);
+      if(flagged){
+        textureContext.save();textureContext.clip('evenodd');
+        if(country.name==='Canada'){
+          textureContext.fillStyle='#d62839';textureContext.fillRect(left+offset,top,right-left,bottom-top);
+          textureContext.fillStyle='#fff';textureContext.fillRect(left+offset+(right-left)*.25,top,(right-left)*.5,bottom-top);
+        }else{
+          ['#ff9933','#fff','#138808'].forEach((color,i)=>{textureContext.fillStyle=color;textureContext.fillRect(left+offset,top+(bottom-top)*i/3,right-left,(bottom-top)/3+.5)});
+          const cx=(left+right)/2+offset,cy=(top+bottom)/2,radius=(bottom-top)*.105;
+          textureContext.strokeStyle='#000080';textureContext.lineWidth=.8;textureContext.beginPath();textureContext.arc(cx,cy,radius,0,Math.PI*2);textureContext.stroke();
+          for(let i=0;i<24;i++){const a=i*Math.PI/12;textureContext.beginPath();textureContext.moveTo(cx,cy);textureContext.lineTo(cx+Math.cos(a)*radius,cy+Math.sin(a)*radius);textureContext.stroke();}
+        }
+        textureContext.restore();traceCountryPolygon(polygon,offset);
+      }else textureContext.fill('evenodd');
+      textureContext.stroke();
     }
   }
   // A few large-country names give orientation as other continents turn into view.
