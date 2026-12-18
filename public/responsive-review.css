@@ -346,3 +346,11 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 
 /* Nudge the affiliation slightly left beneath the name. */
 .opening-copy .intro-affiliation{padding-right:calc(var(--name-optical-inset,6px) + 8px)}
+
+/* Canadian flag replaces the arrow, with its proper 2:1 proportions. */
+.intro-canada-flag{width:calc(var(--intro-arrow-height) * 2);left:calc(var(--intro-arrow-left) + var(--intro-arrow-width) - var(--intro-arrow-height) * 2)}
+.intro-canada-flag .intro-arrow-bar{background:transparent}
+.intro-canada-flag svg{width:100%;height:100%;display:block}
+
+/* Align with the ascender tops and keep a clear gap above av. */
+.intro-canada-flag{top:var(--intro-flag-top);height:var(--intro-flag-height);width:calc(var(--intro-flag-height) * 2);left:calc(var(--intro-arrow-left) + var(--intro-arrow-width) - var(--intro-flag-height) * 2)}

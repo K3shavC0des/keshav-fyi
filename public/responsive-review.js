@@ -58,7 +58,8 @@
    const item=document.querySelector(selector);if(!item)continue;
    const style=getComputedStyle(item),spacing=selector==='.intro-name'?-.03:.04;
    measuring.font=`${style.fontWeight} 100px ${style.fontFamily}`;
-   const width=measuring.measureText(item.textContent).width+spacing*100*(item.textContent.length-1);
+   const text=(selector==='.intro-name'?item.firstElementChild.textContent:item.textContent).trim();
+   const width=measuring.measureText(text).width+spacing*100*(text.length-1);
    const target=selector==='.intro-name'?.8:.48;
    item.style.fontSize=`${innerWidth*target/width*100}px`;
    if(selector==='.intro-name'){
@@ -71,6 +72,9 @@
     const baseline=(fontSize-(full.fontBoundingBoxAscent+full.fontBoundingBoxDescent)*unit)/2+full.fontBoundingBoxAscent*unit;
     parent.style.setProperty('--intro-arrow-left',`${(innerWidth*.9-textWidth)/2+prefixWidth}px`);
     parent.style.setProperty('--intro-arrow-top',`${baseline-h.actualBoundingBoxAscent*unit}px`);
+    const capAscent=Math.max(measuring.measureText('K').actualBoundingBoxAscent,h.actualBoundingBoxAscent);
+    parent.style.setProperty('--intro-flag-top',`${baseline-capAscent*unit}px`);
+    parent.style.setProperty('--intro-flag-height',`${Math.max(4,(capAscent-a.actualBoundingBoxAscent)*unit*.8)}px`);
     parent.style.setProperty('--intro-arrow-width',`${measuring.measureText('av').width*unit+tracking}px`);
     parent.style.setProperty('--intro-arrow-height',`${Math.max(4,(h.actualBoundingBoxAscent-a.actualBoundingBoxAscent)*unit)}px`);
    }
