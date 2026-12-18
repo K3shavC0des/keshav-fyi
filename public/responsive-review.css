@@ -186,3 +186,19 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 
 /* Capability evidence and integrated mobile card tabs: homepage proposal only. */
 .current-card .capability-proof{font-size:11px;line-height:1.65;color:var(--card-accent);margin:8px 0 10px}
+
+.current-card .engineering-project-proof{font-size:12px;line-height:1.6;color:var(--card-accent);margin-top:10px}
+
+.current-card .engineering-project-proof{white-space:normal}.engineering-project-arrow{display:inline;margin-left:4px}
+
+.research-project-arrow{display:inline;margin-left:4px;color:var(--card-accent)}
+
+/* Shorten the mobile stack and lift its position/gesture cues together. */
+@media(max-width:767px){
+ .current-grid{padding-bottom:16px}
+ .current-grid .current-card{padding-top:10px;padding-bottom:34px}
+ .current-card .capability-proof{margin-top:4px;margin-bottom:6px}
+ .current-card .engineering-project-proof{margin-top:6px}
+ .card-position{bottom:16px}
+ .card-swipe-cue{bottom:13px}
+}
