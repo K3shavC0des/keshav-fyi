@@ -306,3 +306,9 @@ html{scroll-padding-top:90px}body{padding-top:0!important}.review-header{positio
 @media(prefers-reduced-motion:reduce){.intro-pending.intro-leaving main{animation:none}}
 
 .opening-intro{overflow:hidden}
+
+/* Preserve the two-part opening headline on laptop and desktop screens. */
+@media(min-width:768px){.opening-copy h1>span{display:block}}
+
+/* iPhone Plus rendering test: no ancestor blur or perspective handoff. */
+.intro-pending.intro-leaving main{animation:none;filter:none;transform-origin:50% 20%}

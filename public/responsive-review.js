@@ -70,7 +70,7 @@
  const identity=opening.querySelector('.eyebrow'),punch=opening.querySelector('.hero-punchline');
  try{sessionStorage.setItem('keshav-intro-seen','1')}catch{}
  const timers=[],handoffAnimations=[];
- function finish(){handoffAnimations.forEach(animation=>animation.cancel());opening.querySelector('.name-globe-curve')?.remove();opening.hidden=true;root.classList.remove('intro-pending','intro-punch','intro-identity','intro-leaving');timers.forEach(clearTimeout);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,finish,true);}
+ function finish(){if(!root.classList.contains('intro-pending'))return;handoffAnimations.forEach(animation=>animation.cancel());opening.querySelector('.name-globe-curve')?.remove();opening.hidden=true;root.classList.remove('intro-pending','intro-punch','intro-identity','intro-leaving');timers.forEach(clearTimeout);for(const name of ['pointerdown','touchstart','wheel','keydown'])window.removeEventListener(name,finish,true);}
  for(const name of ['pointerdown','touchstart','wheel','keydown'])window.addEventListener(name,finish,{capture:true,passive:true});
  timers.push(setTimeout(()=>{punch.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(root.classList.contains('intro-pending'))root.classList.add('intro-punch')}))},2554));
  timers.push(setTimeout(()=>{identity.hidden=false;root.classList.add('intro-identity')},5376));
@@ -95,6 +95,10 @@
   else{curve.setAttribute('viewBox','0 0 190 190');curve.innerHTML='<defs><path id="intro-globe-name-path" d="M 38 111 Q 95 139 152 111"/></defs><text text-anchor="middle"><textPath href="#intro-globe-name-path" startOffset="50%">Keshav</textPath></text>';}
   opening.append(curve);
   const duration=8000,easing='cubic-bezier(.45,0,.55,1)';
+  handoffAnimations.push(document.querySelector('main').animate([
+   {opacity:0,transform:'scale(.72)'},
+   {opacity:1,transform:'scale(1)'}
+  ],{duration,easing,fill:'forwards'}));
   handoffAnimations.push(name.animate([
    {transform:'translate(0,0) scale(1)',opacity:1,filter:'blur(0)'},
    {transform:`translate(${centreDx+(dx-centreDx)*.8}px,${dy*.8}px) scale(${1+(scale-1)*.8})`,opacity:.65,filter:'blur(0)',offset:.8},
@@ -102,8 +106,13 @@
   ],{duration,easing:'linear',fill:'forwards'}));
   handoffAnimations.push(curve.animate([{opacity:0,offset:0},{opacity:0,offset:.55},{opacity:.8,offset:.8},{opacity:0,offset:1}],{duration,easing,fill:'forwards'}));
   handoffAnimations.push(affiliation.animate([{opacity:1},{opacity:0}],{duration:1800,fill:'forwards'}));
+  // One clock and completion signal avoid a timer cutting off a delayed frame.
+  const startTime=document.timeline.currentTime;
+  handoffAnimations.forEach(animation=>{animation.startTime=startTime;});
+  Promise.all(handoffAnimations.map(animation=>animation.finished)).then(finish).catch(()=>{
+   if(root.classList.contains('intro-pending'))finish();
+  });
 
  }
  timers.push(setTimeout(revealGlobe,10056));
- timers.push(setTimeout(finish,18096));
 })();
