@@ -27,7 +27,7 @@ All four destination cards are full-card links. Lab, Apps and Notes retain In de
 
 ## GitHub Pages
 
-The prepared workflow builds with Node.js 22, installs the isolated cinematic application's pinned dependencies, runs `npm run build:preview`, and uploads only `dist/`. That artifact preserves the existing homepage at `/` and adds an unlisted cinematic preview at `/preview/cinematic/`. These workflow changes in the redesign branch have not been deployed. In repository Settings → Pages, the owner must select GitHub Actions as the publishing source. A private personal repository requires an eligible GitHub plan; otherwise the owner can choose to make it public.
+The GitHub Pages workflow builds with Node.js 22, installs the isolated cinematic application's pinned dependencies, runs `npm run build:preview`, and uploads only `dist/`. The deployed artifact preserves the existing homepage at `/` and includes the unlisted design preview at [www.keshav.fyi/preview/cinematic/](https://www.keshav.fyi/preview/cinematic/). In repository Settings → Pages, the owner must select GitHub Actions as the publishing source. A private personal repository requires an eligible GitHub plan; otherwise the owner can choose to make it public.
 
 Set the custom domain to `keshav.fyi` in Pages settings, configure the domain's DNS using GitHub's instructions, and enable HTTPS when available. Preserve the portfolio subdomain and all email records. Merely pushing code does not configure a custom domain.
 
