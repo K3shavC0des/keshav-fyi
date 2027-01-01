@@ -1,0 +1,41 @@
+{
+  "reviewStatus": "public-design-preview",
+  "moments": [
+    {
+      "id": "swipehire",
+      "period": "June–July 2025",
+      "title": "SwipeHire · From learning to building",
+      "copy": "Built a résumé-review application for the CS50 final project, with PDF text extraction, session handling and a swipe interface.",
+      "stack": "Python · Flask · SQLite · JavaScript",
+      "href": "https://portfolio.keshav.fyi/projects.html#swipehire",
+      "linkLabel": "Explore SwipeHire"
+    },
+    {
+      "id": "straight",
+      "period": "October–December 2025",
+      "title": "STRAIGHT · Sport becomes a research question",
+      "copy": "Developed shot segmentation and pose-feature selection for personalized archery feedback, collaborating remotely with two Boston University researchers.",
+      "stack": "Python · Pose estimation · scikit-learn · Vision-language models",
+      "href": "https://portfolio.keshav.fyi/research.html",
+      "linkLabel": "Explore the research"
+    },
+    {
+      "id": "qstudy",
+      "period": "July–August 2026",
+      "title": "QStudy · Building beyond the local machine",
+      "copy": "Built a study-group matching platform with a Flask API, React interface and managed PostgreSQL; resolved cross-site session and database-migration problems.",
+      "stack": "Flask · React · PostgreSQL · Render · Vercel",
+      "href": "https://portfolio.keshav.fyi/projects.html#qstudy",
+      "linkLabel": "Explore QStudy"
+    },
+    {
+      "id": "sarview",
+      "period": "2026",
+      "title": "SARView · Satellite data into a working prototype",
+      "copy": "Built the Python processing pipeline and co-developed Node.js APIs and a mapping dashboard, helping farmers and crop advisers inspect soil-moisture observations.",
+      "stack": "Python · NumPy · Node.js · MapLibre · NISAR data",
+      "href": "https://portfolio.keshav.fyi/projects.html#sarview",
+      "linkLabel": "Explore SARView"
+    }
+  ]
+}

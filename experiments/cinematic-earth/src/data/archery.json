@@ -1,0 +1,57 @@
+{
+  "reviewStatus": "public-design-preview",
+  "moments": [
+    {
+      "id": "beginnings",
+      "period": "2019",
+      "title": "Recurve beginnings",
+      "status": "Recurve archery begins in Cranston.",
+      "copy": "Started recurve archery in Cranston, Rhode Island.",
+      "kind": "active",
+      "chapter": "new-focus",
+      "detailPosition": 7.25,
+      "marker": "cranston"
+    },
+    {
+      "id": "pause",
+      "period": "2020–2021",
+      "title": "A pause in practice",
+      "status": "Training paused during COVID.",
+      "copy": "Training was interrupted after the return to Pune during COVID. The dashed section marks a break in practice, not a travel route.",
+      "kind": "paused",
+      "chapter": "different-lens",
+      "detailPosition": 7.5
+    },
+    {
+      "id": "resumption",
+      "period": "2021",
+      "title": "Back to the range",
+      "status": "Archery resumes in Mississauga.",
+      "copy": "Resumed archery in Mississauga, Ontario, with access to provincial and national competition.",
+      "kind": "active",
+      "chapter": "possibility",
+      "detailPosition": 8.5,
+      "marker": "mississauga"
+    },
+    {
+      "id": "connection",
+      "period": "2024–2026",
+      "title": "Commitment across borders",
+      "status": "Canadian sporting connection continues.",
+      "copy": "Continued the Canadian sporting connection while studying in Massachusetts. This does not assert a particular training venue or competition trip.",
+      "kind": "continuing",
+      "chapter": "horizons",
+      "detailPosition": 9.5
+    },
+    {
+      "id": "continuation",
+      "period": "2026 onward",
+      "title": "Part of the same journey",
+      "status": "Archery continues alongside computing.",
+      "copy": "Archery remains part of the journey alongside computing at Queen’s. No new training venue is implied.",
+      "kind": "continuing",
+      "chapter": "choosing-queens",
+      "detailPosition": 10.5
+    }
+  ]
+}

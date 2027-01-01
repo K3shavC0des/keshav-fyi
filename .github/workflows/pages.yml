@@ -22,10 +22,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build
-        run: npm run build
+      - name: Install cinematic preview dependencies
+        run: npm ci --prefix experiments/cinematic-earth
+      - name: Build existing site and unlisted preview
+        run: npm run build:preview
       - name: Verify website output
-        run: test -s dist/index.html && test -s dist/style.css && test -s dist/theme.js
+        run: test -s dist/index.html && test -s dist/style.css && test -s dist/theme.js && test -s dist/preview/cinematic/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site

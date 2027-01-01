@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <script>
+      document.documentElement.dataset.enhanced = "true";
+      try {
+        if (sessionStorage.getItem("keshav-earth-intro-seen-v1") === "1")
+          document.documentElement.dataset.returning = "true";
+      } catch {}
+    </script>
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Keshav · Cinematic Earth preview</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#journey">Skip to Earth controls</a>
+    <div class="page-shell">
+      <header>
+        <a class="brand" href="https://www.keshav.fyi/" aria-label="Keshav home"
+          >keshav<span>.fyi</span></a
+        >
+
+        <nav aria-label="Professional links">
+          <a href="https://portfolio.keshav.fyi/"
+            >Portfolio <span aria-hidden="true">↗</span></a
+          ><a
+            class="resume"
+            href="https://drive.google.com/file/d/1ZjctZd8U-BOzhjGeRop--DKCCiBIO60w/view"
+            >Resume <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </header>
+      <main>
+        <section
+          class="experience"
+          data-presentation="story"
+          data-phase="opening"
+          aria-labelledby="headline"
+        >
+          <div class="earth-stage" id="stage" aria-label="Earth viewer">
+            <div class="earth-halo" aria-hidden="true"></div>
+            <div
+              class="fallback"
+              id="fallback"
+              role="img"
+              aria-label="Static Earth illustration; interactive controls require JavaScript and WebGL"
+            >
+              <div class="fallback-sphere"></div>
+            </div>
+            <div id="viewport"></div>
+          </div>
+          <div class="scene-shade" aria-hidden="true"></div>
+          <div class="intro">
+            <p class="eyebrow">
+              <span></span> KESHAV KUMAR · COMPUTING AT QUEEN’S
+            </p>
+            <div class="opening-heading">
+              <h1 id="headline">
+                One World.<br /><span
+                  >Many Ways to<br class="desktop-break" />
+                  Understand It.</span
+                >
+              </h1>
+              <p class="lede">
+                A connected journey through places,<br class="desktop-break" />
+                perspectives and possibilities.
+              </p>
+            </div>
+          </div>
+          <div class="earth-panel" id="journey" tabindex="-1">
+            <div id="explore-summary">
+              <h2>Explore the journey.</h2>
+              <p>Rotate Earth or choose a trail.</p>
+            </div>
+            <div id="explore-layers">
+              <div
+                class="layer-controls"
+                role="group"
+                aria-label="Globe layers"
+              >
+                <button
+                  id="places-layer"
+                  class="layer-button places-button"
+                  type="button"
+                  disabled
+                  aria-pressed="true"
+                >
+                  <span class="places-symbol" aria-hidden="true"></span>Places
+                </button>
+                <button
+                  id="archery-layer"
+                  class="layer-button archery-button"
+                  type="button"
+                  disabled
+                  aria-pressed="true"
+                >
+                  <span class="target-symbol" aria-hidden="true">◎</span>Archery
+                </button>
+                <a
+                  id="archery-trail-link"
+                  class="trail-link"
+                  href="#archery-text"
+                  >Trail <span aria-hidden="true">↓</span></a
+                >
+                <a
+                  id="technology-trail-link"
+                  class="trail-link technology-link"
+                  href="#technology-text"
+                  ><span aria-hidden="true">◇</span> Technology ↓</a
+                >
+              </div>
+            </div>
+            <div
+              class="story-caption"
+              id="story-caption"
+              role="group"
+              aria-label="Current chapter"
+            >
+              <p class="chapter-kicker">
+                <span id="chapter-index">CHAPTER 1 / 8</span
+                ><span id="chapter-period"><!-- STORY_PERIOD --></span
+                ><span id="chapter-quality">Curiosity</span>
+              </p>
+              <h2 id="chapter-title"><!-- STORY_TITLE --></h2>
+              <p id="chapter-copy"><!-- STORY_COPY --></p>
+            </div>
+            <div class="view-heading">
+              <span class="micro">A GEOGRAPHIC JOURNEY</span
+              ><span id="mode">Static view</span>
+            </div>
+            <div class="view-caption">
+              <span class="location-dot" aria-hidden="true"></span>
+              <span id="view-year">2008</span>
+              <h2 id="view-name">Patna</h2>
+              <span id="view-description">Bihar · Bharat</span>
+            </div>
+            <p id="journey-note">Born in Patna, Bihar.</p>
+            <div class="transport" aria-label="Earth animation controls">
+              <div class="playback">
+                <button id="play" type="button" disabled>Play journey</button
+                ><button
+                  id="replay-intro"
+                  type="button"
+                  disabled
+                  aria-label="Replay introduction"
+                  hidden
+                >
+                  ↻ Replay intro
+                </button>
+                <button id="skip" type="button" disabled>
+                  Skip to explore <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <details id="explore-tools">
+                <summary>Timeline &amp; playback</summary>
+                <div class="advanced-content">
+                  <button
+                    id="tour-mode"
+                    type="button"
+                    disabled
+                    aria-label="Play detailed journey"
+                  >
+                    Full journey · 46s
+                  </button>
+                  <input
+                    id="progress"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.0001"
+                    value="0"
+                    disabled
+                    aria-label="Journey position"
+                  />
+                  <div class="timeline-nav" aria-label="Choose a journey stop">
+                    <button
+                      id="previous"
+                      type="button"
+                      disabled
+                      aria-label="Previous stop"
+                    >
+                      ←
+                    </button>
+                    <label class="visually-hidden" for="stop-select"
+                      >Journey stop</label
+                    >
+                    <select id="stop-select" disabled>
+                      <!-- JOURNEY_OPTIONS -->
+                    </select>
+                    <span id="stop-count" aria-hidden="true">1 / 12</span>
+                    <button
+                      id="next"
+                      type="button"
+                      disabled
+                      aria-label="Next stop"
+                    >
+                      →
+                    </button>
+                  </div>
+                  <p
+                    class="layer-status"
+                    id="archery-status"
+                    data-phase="not-started"
+                  >
+                    Archery begins in 2019.
+                  </p>
+                </div>
+              </details>
+            </div>
+            <p class="interaction-hint" id="hint">
+              Static Earth · professional links remain available.
+            </p>
+            <p class="status" id="status" role="status" aria-live="polite">
+              Static Earth ready. Interactive controls appear when 3D is
+              available.
+            </p>
+            <noscript
+              ><p class="status">
+                JavaScript is off. You can still visit the portfolio and resume
+                above.
+              </p></noscript
+            >
+            <a class="continue" href="#pursuits"
+              >Three pursuits. One connected journey.
+              <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <span class="scene-note" aria-hidden="true"
+            >EARTH / A STUDY IN PERSPECTIVE</span
+          >
+        </section>
+        <section
+          class="pursuits"
+          id="pursuits"
+          aria-label="Professional pursuits"
+          tabindex="-1"
+        >
+          <p>Three pursuits.<br /><span>One connected journey.</span></p>
+          <a href="https://portfolio.keshav.fyi/projects.html"
+            ><span class="pursuit-number">01</span> Software engineering
+            <span aria-hidden="true">↗</span></a
+          >
+          <a href="https://portfolio.keshav.fyi/research.html"
+            ><span class="pursuit-number">02</span> AI &amp; ML research
+            <span aria-hidden="true">↗</span></a
+          >
+          <a href="https://portfolio.keshav.fyi/archery.html"
+            ><span class="pursuit-number">03</span> Competitive archery
+            <span aria-hidden="true">↗</span></a
+          >
+        </section>
+        <details
+          class="journey-text archery-trail"
+          id="archery-text"
+          tabindex="-1"
+        >
+          <summary>Follow the archery trail</summary>
+          <p>
+            The gold trail tracks practice and commitment. Target symbols mark
+            the established training cities; the dashed section marks the COVID
+            pause. It is not a travel itinerary, and it does not add unverified
+            competition trips or new training venues.
+          </p>
+          <ol class="archery-line">
+            <!-- ARCHERY_MOMENTS -->
+          </ol>
+          <a
+            class="archery-evidence"
+            href="https://portfolio.keshav.fyi/archery.html"
+            >Explore the archery portfolio <span aria-hidden="true">↗</span></a
+          >
+        </details>
+        <details class="journey-text technology-trail" id="technology-text" tabindex="-1">
+          <summary>Follow the technology &amp; research trail</summary>
+          <p>
+            Applications, computer vision and satellite data. A few projects
+            that connect learning with practical problems.
+          </p>
+          <ol class="technology-line">
+            <!-- TECHNOLOGY_MOMENTS -->
+          </ol>
+          <p class="technology-continuation">The work continues alongside computing at Queen’s.</p>
+        </details>
+        <details class="journey-text" id="story-text">
+          <summary>Read the eight chapters</summary>
+          <p>
+            Draft narrative for design review. Quality cues describe possible
+            themes, not verified personality assessments.
+          </p>
+          <ol>
+            <!-- STORY_CHAPTERS -->
+          </ol>
+        </details>
+        <details class="journey-text" id="journey-text">
+          <summary>Read the geographic journey</summary>
+          <p>
+            Early years are approximate (c. means circa). The journey begins in
+            Patna, Bihar, Keshav’s birthplace. Markers represent city centres;
+            connecting paths are illustrative, not exact travel itineraries.
+            This local preview remains subject to content review.
+          </p>
+          <ol>
+            <!-- JOURNEY_LIST -->
+          </ol>
+        </details>
+      </main>
+      <footer>
+        <span>DESIGN PREVIEW · WORK IN PROGRESS</span
+        ><span>Earth imagery: NASA · <a href="./credits.html">Credits</a></span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

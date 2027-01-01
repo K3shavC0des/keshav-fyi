@@ -1,0 +1,171 @@
+{
+  "reviewStatus": "public-design-preview",
+  "locations": {
+    "patna": {
+      "name": "Patna",
+      "region": "Bihar · Bharat",
+      "lat": 25.59408,
+      "lon": 85.13563,
+      "kind": "city",
+      "coordinateSource": "https://www.geonames.org/1260086/patna.html"
+    },
+    "atlanta": {
+      "name": "Atlanta",
+      "region": "Georgia · USA",
+      "lat": 33.749,
+      "lon": -84.38798,
+      "kind": "city",
+      "coordinateSource": "https://www.geonames.org/4180439/atlanta.html"
+    },
+    "pune": {
+      "name": "Pune",
+      "region": "Maharashtra · Bharat",
+      "lat": 18.51957,
+      "lon": 73.85535,
+      "kind": "city",
+      "coordinateSource": "https://www.geodatos.net/en/coordinates/india/pune"
+    },
+    "cranston": {
+      "name": "Cranston",
+      "region": "Rhode Island · USA",
+      "lat": 41.77982,
+      "lon": -71.43728,
+      "kind": "city",
+      "coordinateSource": "https://dateandtime.info/citycoordinates.php?id=5221659"
+    },
+    "mississauga": {
+      "name": "Mississauga",
+      "region": "Ontario · Canada",
+      "lat": 43.5789,
+      "lon": -79.6583,
+      "kind": "city",
+      "coordinateSource": "https://www.geodatos.net/en/coordinates/canada/mississauga"
+    },
+    "franklin": {
+      "name": "Franklin",
+      "region": "Massachusetts · USA",
+      "lat": 42.083,
+      "lon": -71.4,
+      "kind": "city",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Franklin,_Massachusetts"
+    },
+    "kingston": {
+      "name": "Kingston",
+      "region": "Ontario · Canada",
+      "lat": 44.22976,
+      "lon": -76.48098,
+      "kind": "city",
+      "coordinateSource": "https://www.geodatos.net/en/coordinates/canada/kingston-on"
+    }
+  },
+  "stops": [
+    {
+      "id": "origin-2008",
+      "location": "patna",
+      "year": 2008,
+      "dateLabel": "2008",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "Born in Patna, Bihar."
+    },
+    {
+      "id": "atlanta-2009",
+      "location": "atlanta",
+      "year": 2009,
+      "dateLabel": "c. 2009",
+      "datePrecision": "approximate-year",
+      "status": "family-reported",
+      "note": "First arrival in the USA."
+    },
+    {
+      "id": "pune-2010",
+      "location": "pune",
+      "year": 2010,
+      "dateLabel": "c. 2010",
+      "datePrecision": "approximate-year",
+      "status": "family-reported",
+      "note": "Return to Pune."
+    },
+    {
+      "id": "atlanta-2010",
+      "location": "atlanta",
+      "year": 2010,
+      "dateLabel": "c. 2010",
+      "datePrecision": "approximate-year",
+      "status": "family-reported",
+      "note": "Back to Atlanta."
+    },
+    {
+      "id": "pune-2012",
+      "location": "pune",
+      "year": 2012,
+      "dateLabel": "c. 2012",
+      "datePrecision": "approximate-year",
+      "status": "family-reported",
+      "note": "Return to Pune."
+    },
+    {
+      "id": "cranston-2014",
+      "location": "cranston",
+      "year": 2014,
+      "dateLabel": "2014",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "A new chapter in Rhode Island."
+    },
+    {
+      "id": "atlanta-2018",
+      "location": "atlanta",
+      "year": 2018,
+      "dateLabel": "2018",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "A brief move to Georgia."
+    },
+    {
+      "id": "cranston-2018",
+      "location": "cranston",
+      "year": 2018,
+      "dateLabel": "2018",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "Return to Cranston."
+    },
+    {
+      "id": "pune-2020",
+      "location": "pune",
+      "year": 2020,
+      "dateLabel": "2020",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "Return to Bharat."
+    },
+    {
+      "id": "mississauga-2021",
+      "location": "mississauga",
+      "year": 2021,
+      "dateLabel": "2021",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "Move to Ontario."
+    },
+    {
+      "id": "franklin-2024",
+      "location": "franklin",
+      "year": 2024,
+      "dateLabel": "2024",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "Grades 11–12 in Massachusetts."
+    },
+    {
+      "id": "kingston-2026",
+      "location": "kingston",
+      "year": 2026,
+      "dateLabel": "2026",
+      "datePrecision": "year",
+      "status": "family-reported",
+      "note": "Choosing Queen’s University."
+    }
+  ]
+}

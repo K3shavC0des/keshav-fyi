@@ -4,7 +4,7 @@ Personal umbrella website for Keshav Kumar. The separate portfolio remains at ht
 
 ## Local preview
 
-Requires Node.js 22 or later. No dependency installation is needed.
+Requires Node.js 22 or later. The existing homepage alone needs no dependency installation.
 
 ```sh
 npm run dev
@@ -27,7 +27,7 @@ All four destination cards are full-card links. Lab, Apps and Notes retain In de
 
 ## GitHub Pages
 
-The included workflow builds with Node.js 22 and uploads only `dist/`. In repository Settings → Pages, the owner must select GitHub Actions as the publishing source. A private personal repository requires an eligible GitHub plan; otherwise the owner can choose to make it public.
+The prepared workflow builds with Node.js 22, installs the isolated cinematic application's pinned dependencies, runs `npm run build:preview`, and uploads only `dist/`. That artifact preserves the existing homepage at `/` and adds an unlisted cinematic preview at `/preview/cinematic/`. These workflow changes in the redesign branch have not been deployed. In repository Settings → Pages, the owner must select GitHub Actions as the publishing source. A private personal repository requires an eligible GitHub plan; otherwise the owner can choose to make it public.
 
 Set the custom domain to `keshav.fyi` in Pages settings, configure the domain's DNS using GitHub's instructions, and enable HTTPS when available. Preserve the portfolio subdomain and all email records. Merely pushing code does not configure a custom domain.
 
@@ -66,3 +66,22 @@ The approved responsive design uses a dark opening theme, white/blue headings, c
 Pages open dark. Appearance is now a subtle footer control with Dark/Light choices for the current page. The main site, portfolio and Apps use the same mobile side panel, with yellow rectangular framing around blue menu highlights, including touch/mouse presses and focus.
 
 The hero buttons and extra university/location line are removed. Interest links lead to Apps, the XR project anchor and Archery. The about heading uses the available width without a forced line break.
+
+
+## Parallel cinematic preview
+
+The current homepage remains the default. The redesigned page is packaged separately at `/preview/cinematic/`, without adding a link to the homepage, navigation or sitemap. Both preview HTML pages carry `noindex,nofollow`. This is an unlisted public URL, not access control. Private project notes and application source are excluded from the built site.
+
+From the repository root using Node 22 LTS:
+
+```sh
+npm ci --prefix experiments/cinematic-earth
+npm run build:preview
+npm run preview:site
+```
+
+Open http://127.0.0.1:5175/ for the existing homepage and http://127.0.0.1:5175/preview/cinematic/ for the redesign. For an intentional review on a phone on the same trusted Wi-Fi, use `npm run preview:site -- --host 0.0.0.0` and substitute the computer's LAN IP. Stop the server with Ctrl+C. The Node 22 wrapper used on this iMac is `npm exec --yes --package=node@22 --call 'npm run build:preview'` (likewise for other commands).
+
+`scripts/build-preview.mjs` builds the existing static site from only its original public inputs in a temporary workspace, then builds the cinematic app with `/preview/cinematic/` as its asset base. It checks SHA-256 hashes of every existing output file before assembling the combined artifact in `dist/`. The report stays in the experiment's ignored `.build/` directory. The original `build.mjs`, homepage templates and public assets are unchanged. `npm run build` still builds the existing site alone; `npm run build:preview` creates a clean combined artifact. Because the original builder does not clean stale generated output, use the combined command when testing the parallel arrangement.
+
+With the combined server running, `npm run test:preview` runs Chrome and Playwright WebKit checks for the default homepage, nested assets/credits, independent intro-session memory, redirects, content isolation, phone/tablet/desktop layouts and no-JavaScript content. The regular experiment dev server/tests remain independent on 5173. A public preview release and any eventual homepage swap require separate explicit approval; preparing this branch does not publish it.

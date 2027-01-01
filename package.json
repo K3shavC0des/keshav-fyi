@@ -1,1 +1,12 @@
-{"name":"keshav-fyi","private":true,"type":"module","scripts":{"build":"node build.mjs","dev":"node serve.mjs"}}
+{
+  "name": "keshav-fyi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "preview:site": "node scripts/serve-preview.mjs",
+    "test:preview": "npm run test:parallel --prefix experiments/cinematic-earth"
+  }
+}
