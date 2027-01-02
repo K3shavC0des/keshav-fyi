@@ -1,0 +1,73 @@
+{
+  "connections": [
+    {
+      "id": "collaboration",
+      "title": "Collaboration",
+      "summary": "Shared work, visible contributions.",
+      "experience": "Team development on SARView and remote research with two Boston University collaborators.",
+      "practice": "Built the processing pipeline and co-developed APIs and a dashboard for SARView; contributed shot segmentation and feature selection to STRAIGHT.",
+      "links": [
+        {
+          "label": "SARView contribution",
+          "href": "https://portfolio.keshav.fyi/projects.html#sarview"
+        },
+        {
+          "label": "STRAIGHT research",
+          "href": "https://portfolio.keshav.fyi/research.html"
+        }
+      ]
+    },
+    {
+      "id": "curiosity",
+      "title": "Curiosity",
+      "summary": "A sporting question becomes a technical one.",
+      "experience": "Archery practice and video-based form analysis connect in STRAIGHT.",
+      "practice": "Pose estimation, shot segmentation and feature selection turn a practice clip into measurements that support personalized feedback.",
+      "links": [
+        {
+          "label": "Explore the research pipeline",
+          "href": "https://portfolio.keshav.fyi/research.html"
+        }
+      ]
+    },
+    {
+      "id": "adaptability",
+      "title": "Adaptability",
+      "summary": "Working through changing contexts.",
+      "experience": "Education and communities across Bharat, the USA and Canada form the personal side of the journey.",
+      "practice": "A technical example is QStudy: cross-site session and database-migration problems required diagnosing differences between local development and deployed services.",
+      "links": [
+        {
+          "label": "QStudy engineering decisions",
+          "href": "https://portfolio.keshav.fyi/projects.html#qstudy"
+        }
+      ]
+    },
+    {
+      "id": "commitment",
+      "title": "Commitment",
+      "summary": "Practice, interruption and return.",
+      "experience": "Recurve archery began in Cranston, paused during COVID and resumed in Mississauga, continuing alongside later study.",
+      "practice": "The sporting portfolio documents international representation for Canada and team competition alongside technical work.",
+      "links": [
+        {
+          "label": "Archery results and experience",
+          "href": "https://portfolio.keshav.fyi/archery.html"
+        }
+      ]
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "summary": "Choosing the next destination.",
+      "experience": "The 2026 move to Queen’s University in Kingston marks Keshav’s choice of an academic destination.",
+      "practice": "Computing, applied projects, research and sport continue as connected pursuits rather than a finished story.",
+      "links": [
+        {
+          "label": "Current work and background",
+          "href": "https://portfolio.keshav.fyi/about.html"
+        }
+      ]
+    }
+  ]
+}

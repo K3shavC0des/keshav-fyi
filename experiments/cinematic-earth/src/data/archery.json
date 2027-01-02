@@ -9,8 +9,9 @@
       "copy": "Started recurve archery in Cranston, Rhode Island.",
       "kind": "active",
       "chapter": "new-focus",
-      "detailPosition": 7.25,
-      "marker": "cranston"
+      "marker": "cranston",
+      "detailStop": "cranston-2018",
+      "detailProgress": 0.25
     },
     {
       "id": "pause",
@@ -20,7 +21,8 @@
       "copy": "Training was interrupted after the return to Pune during COVID. The dashed section marks a break in practice, not a travel route.",
       "kind": "paused",
       "chapter": "different-lens",
-      "detailPosition": 7.5
+      "detailStop": "cranston-2018",
+      "detailProgress": 0.5
     },
     {
       "id": "resumption",
@@ -30,8 +32,9 @@
       "copy": "Resumed archery in Mississauga, Ontario, with access to provincial and national competition.",
       "kind": "active",
       "chapter": "possibility",
-      "detailPosition": 8.5,
-      "marker": "mississauga"
+      "marker": "mississauga",
+      "detailStop": "pune-2020",
+      "detailProgress": 0.5
     },
     {
       "id": "connection",
@@ -41,7 +44,8 @@
       "copy": "Continued the Canadian sporting connection while studying in Massachusetts. This does not assert a particular training venue or competition trip.",
       "kind": "continuing",
       "chapter": "horizons",
-      "detailPosition": 9.5
+      "detailStop": "mississauga-2021",
+      "detailProgress": 0.5
     },
     {
       "id": "continuation",
@@ -51,7 +55,8 @@
       "copy": "Archery remains part of the journey alongside computing at Queen’s. No new training venue is implied.",
       "kind": "continuing",
       "chapter": "choosing-queens",
-      "detailPosition": 10.5
+      "detailStop": "franklin-2024",
+      "detailProgress": 0.5
     }
   ]
 }

@@ -3,13 +3,13 @@
   "chapters": [
     {
       "id": "beginnings",
-      "period": "2008–2009",
+      "period": "Birth · Early months",
       "title": "Every journey begins somewhere.",
-      "copy": "Patna, Bihar. The beginning.",
+      "copy": "Born in Patna, Bihar. First journey to Pune a few months later.",
       "quality": "Curiosity",
       "startStop": 0,
       "endStop": 1,
-      "view": "patna",
+      "view": "pune",
       "duration": 2520
     },
     {
@@ -19,7 +19,7 @@
       "copy": "Early years between Atlanta and Pune.",
       "quality": "Adaptability",
       "startStop": 1,
-      "endStop": 4,
+      "endStop": 5,
       "view": "pune",
       "duration": 3060
     },
@@ -29,8 +29,8 @@
       "title": "Learning to belong.",
       "copy": "Cranston. New classrooms. New communities.",
       "quality": "Connection",
-      "startStop": 4,
-      "endStop": 5,
+      "startStop": 5,
+      "endStop": 6,
       "view": "cranston",
       "duration": 2520
     },
@@ -40,8 +40,8 @@
       "title": "Discovering a new focus.",
       "copy": "Cranston. Archery begins in 2019.",
       "quality": "Discipline",
-      "startStop": 5,
-      "endStop": 7,
+      "startStop": 6,
+      "endStop": 8,
       "view": "cranston",
       "duration": 2520
     },
@@ -51,8 +51,8 @@
       "title": "A different lens.",
       "copy": "Pune during COVID. Archery pauses.",
       "quality": "Resilience",
-      "startStop": 7,
-      "endStop": 8,
+      "startStop": 8,
+      "endStop": 9,
       "view": "pune",
       "duration": 2520
     },
@@ -62,8 +62,8 @@
       "title": "From practice to possibility.",
       "copy": "Mississauga. Archery resumes; competition expands.",
       "quality": "Commitment",
-      "startStop": 8,
-      "endStop": 9,
+      "startStop": 9,
+      "endStop": 10,
       "view": "mississauga",
       "duration": 2700
     },
@@ -73,8 +73,8 @@
       "title": "Expanding horizons.",
       "copy": "Franklin. Computing, research and sport.",
       "quality": "Collaboration",
-      "startStop": 9,
-      "endStop": 10,
+      "startStop": 10,
+      "endStop": 11,
       "view": "franklin",
       "duration": 2520
     },
@@ -84,9 +84,10 @@
       "title": "A destination of my own choosing.",
       "copy": "Queen’s University, Kingston. The journey continues.",
       "quality": "Independence",
-      "startStop": 10,
-      "endStop": 11,
+      "startStop": 11,
+      "endStop": 12,
       "view": "kingston",
+      "visibleCities": ["kingston", "franklin", "cranston", "mississauga"],
       "duration": 3240
     }
   ],

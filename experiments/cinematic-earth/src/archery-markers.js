@@ -53,8 +53,9 @@ export function createArcheryMarkers(scene) {
   });
   let previous = "";
   return {
-    update({ index }, enabled) {
+    update({ index }, enabled, visualScale = 1) {
       group.visible = enabled;
+      markers.forEach((marker) => marker.scale.setScalar(visualScale));
       if (previous === `${index}:${enabled}`) return;
       previous = `${index}:${enabled}`;
       markers[0].visible = index >= 0;

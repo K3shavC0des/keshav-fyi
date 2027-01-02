@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import "virtual:homepage-card-controller";
 import {
   locations,
   stops,
@@ -18,6 +19,12 @@ import {
 } from "./story.js";
 import { archeryAt } from "./archery.js";
 import { createArcheryMarkers } from "./archery-markers.js";
+import { markerStateAt } from "./marker-state.js";
+import { createCityLabels } from "./city-labels.js";
+import { createRouteDirections } from "./route-directions.js";
+import { createCountryBorder } from "./country-border.js";
+import { connectionForStop } from "./connections.js";
+import { cameraFramingAt, OVERVIEW_FOV } from "./camera-framing.js";
 
 const $ = (id) => document.getElementById(id);
 const viewport = $("viewport"),
@@ -26,6 +33,27 @@ const viewport = $("viewport"),
 const progress = $("progress"),
   stopSelect = $("stop-select");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const siteHeader = document.querySelector("header");
+const identityLine = document.querySelector(".identity-line");
+function fitIdentityDock() {
+  const brand = siteHeader.querySelector(".brand").getBoundingClientRect();
+  const slot = $("identity-slot").getBoundingClientRect();
+  const header = siteHeader.getBoundingClientRect();
+  const width = identityLine.getBoundingClientRect().width;
+  let dock = brand.bottom + 4;
+  for (const link of siteHeader.querySelectorAll("nav a")) {
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    const rects = link.classList.contains("resume")
+      ? [link.getBoundingClientRect()] : [...range.getClientRects()];
+    for (const r of rects)
+      if (brand.left < r.right && brand.left + width > r.left)
+        dock = Math.max(dock, r.bottom + 4);
+  }
+  siteHeader.style.setProperty("--identity-left", `${brand.left - header.left}px`);
+  siteHeader.style.setProperty("--identity-open-y", `${slot.top - header.top}px`);
+  siteHeader.style.setProperty("--identity-dock-y", `${dock - header.top}px`);
+}
 const textureURL = `${import.meta.env.BASE_URL}textures/earth.jpg`;
 const events = new AbortController();
 const on = (target, type, handler) =>
@@ -39,7 +67,15 @@ let renderer,
   sunlight,
   observer,
   routes,
-  archeryMarkers;
+  archeryMarkers,
+  cityLabels,
+  routeDirections,
+  countryBorder,
+  lastSnapshot;
+function resizeOverlays() {
+  cityLabels?.resize();
+  routeDirections?.resize();
+}
 let frame = 0,
   lastTime = 0,
   elapsed = 0,
@@ -77,13 +113,20 @@ const tools = $("explore-tools");
 const replay = $("replay-intro");
 const duration = () => (tour === "intro" ? STORY_DURATION : DURATION);
 let lastUIKey = "";
+let cities = [];
+let automaticCamera = true,
+  frozenDistance = 0,
+  skipContinentalContext = false,
+  visualScale = 1,
+  regionalFocus = 0,
+  cameraVerticalOffset = -0.03;
 const layerVisibility = { places: true, archery: true };
 let lastArcheryLabel = "",
   lastLayerControls = "";
 function updateLayers(snapshot) {
   const activity = archeryAt(snapshot);
   routes?.setVisible(layerVisibility.places);
-  archeryMarkers?.update(activity, layerVisibility.archery);
+  archeryMarkers?.update(activity, layerVisibility.archery, visualScale);
   const controlsKey = `${ready}:${layerVisibility.places}:${layerVisibility.archery}`;
   if (controlsKey !== lastLayerControls) {
     lastLayerControls = controlsKey;
@@ -107,10 +150,23 @@ function updateLayers(snapshot) {
 const center = new THREE.Vector3(),
   resources = [];
 function radius() {
-  const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const halfFov = THREE.MathUtils.degToRad(OVERVIEW_FOV / 2);
   return (
     1.14 / Math.sin(Math.atan(Math.tan(halfFov) * Math.min(1, camera.aspect)))
   );
+}
+function frameProjection() {
+  const width = viewport.clientWidth,
+    height = Math.max(1, viewport.clientHeight);
+  camera.setViewOffset(
+    width,
+    height,
+    width > 650 ? -width * 0.17 * (1 - regionalFocus) : 0,
+    height * cameraVerticalOffset,
+    width,
+    height,
+  );
+  camera.updateProjectionMatrix();
 }
 function closeScale() {
   return viewport.clientWidth <= 650 ? 0.72 : 0.8;
@@ -152,6 +208,9 @@ function label(index) {
   $("journey-note").textContent = stop.note;
   $("stop-count").textContent = `${index + 1} / ${stops.length}`;
   stopSelect.value = String(index);
+  const connection = connectionForStop(index);
+  $("connection-link").href = `#experience-${connection}`;
+  $("connection-link").dataset.experience = connection;
 }
 function presentationPhase() {
   if (fallbackMode || exploring) return "explore";
@@ -164,12 +223,14 @@ function setPhase(phase) {
   const previous = lastPhase;
   lastPhase = phase;
   experience.dataset.phase = phase;
+  siteHeader.classList.toggle("identity-docked", phase !== "opening");
   $("story-caption").hidden = phase !== "story" || tour !== "intro";
   $("explore-summary").hidden =
     $("explore-layers").hidden =
     tools.hidden =
       phase !== "explore";
   document.querySelector(".continue").hidden = phase !== "explore";
+  resizeOverlays(); // The expanded exploration panel changes label exclusions.
   if (
     phase === "story" &&
     tour === "intro" &&
@@ -211,7 +272,7 @@ function syncUI() {
   const accessibleAction =
     tour === "intro" ? action.replace("journey", "introduction") : action;
   play.setAttribute("aria-label", accessibleAction);
-  $("tour-mode").textContent = "Play full journey · 46s";
+  $("tour-mode").textContent = `Play full journey · ${Math.round(DURATION / 1000)}s`;
   $("tour-mode").setAttribute("aria-label", "Play detailed journey");
   $("tour-mode").disabled = !ready;
   play.disabled = replay.disabled = !ready;
@@ -235,6 +296,41 @@ function syncUI() {
 }
 function present(moveCamera = true) {
   const snapshot = tour === "intro" ? storyAt(elapsed) : snapshotAt(elapsed);
+  lastSnapshot = snapshot;
+  if (ready && moveCamera && automaticCamera) {
+    const framing = cameraFramingAt(snapshot, {
+      mode: tour,
+      time: elapsed,
+      aspect: camera.aspect,
+      overviewDistance: radius(),
+      worldDistance: radius() * zoomScale,
+      skipContext: skipContinentalContext,
+    });
+    camera.fov = framing.fov;
+    regionalFocus = framing.focus;
+    cameraVerticalOffset = framing.verticalOffset;
+    frameProjection();
+    camera.position
+      .fromArray(framing.direction)
+      .multiplyScalar(framing.distance);
+    camera.lookAt(center);
+    viewport.dataset.framing = framing.kind;
+  }
+  if (ready)
+    visualScale = Math.min(
+      1,
+      Math.max(
+        0.001,
+        ((camera.position.length() - 1.025) / (radius() - 1.025)) *
+          (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) /
+            Math.tan(THREE.MathUtils.degToRad(OVERVIEW_FOV / 2))),
+      ),
+    );
+  cities = markerStateAt(elapsed, {
+    mode: tour,
+    pulse: state === "cinematic" && !motion.matches,
+    settled: exploring && snapshot.index === stops.length - 1,
+  });
   document.querySelector(".experience").dataset.presentation =
     tour === "intro" ? "story" : "detail";
   label(snapshot.index);
@@ -244,6 +340,7 @@ function present(moveCamera = true) {
     if (lastChapter !== snapshot.chapterIndex) {
       const wasPresent = lastChapter >= 0;
       lastChapter = snapshot.chapterIndex;
+      resizeOverlays();
       $("chapter-index").textContent =
         `CHAPTER ${snapshot.chapterIndex + 1} / ${chapters.length}`;
       $("chapter-period").textContent = chapter.period;
@@ -267,6 +364,9 @@ function present(moveCamera = true) {
   routes?.update(snapshot, {
     showBeacon: tour === "detail",
     quiet: presentationPhase() !== "explore",
+    cities,
+    visualScale,
+    regionalFocus,
   });
   updateLayers(snapshot);
   syncUI();
@@ -274,12 +374,6 @@ function present(moveCamera = true) {
     const description = `Chapter ${snapshot.chapterIndex + 1} of 8, ${snapshot.chapter.period}, ${snapshot.chapter.title}`;
     if (progress.getAttribute("aria-valuetext") !== description)
       progress.setAttribute("aria-valuetext", description);
-  }
-  if (ready && moveCamera) {
-    camera.position
-      .fromArray(snapshot.direction)
-      .multiplyScalar(radius() * zoomScale);
-    camera.lookAt(center);
   }
   return snapshot;
 }
@@ -290,6 +384,15 @@ function render() {
     .multiplyScalar(2)
     .add(new THREE.Vector3(-2, 3, 1));
   renderer.render(scene, camera);
+  cityLabels?.update(camera, cities, {
+    phase: presentationPhase(),
+    visible: layerVisibility.places,
+  });
+  routeDirections?.update(camera, lastSnapshot, {
+    visible: layerVisibility.places,
+    phase: presentationPhase(),
+    toolsOpen: tools.open,
+  });
 }
 function schedule() {
   if (!frame && ready && !document.hidden && state === "cinematic")
@@ -319,11 +422,14 @@ function tick(time) {
     controls.update();
     syncUI();
     if (hadFocus) replay.focus({ preventScroll: true });
+    render();
     $("status").textContent =
       "Journey complete. Explore the places, or continue to the work.";
   } else schedule();
 }
 function start(kind = tour) {
+  automaticCamera = true;
+  skipContinentalContext = false;
   exploring = false;
   tools.open = false;
   experience.dataset.toolsOpen = "false";
@@ -339,6 +445,11 @@ function start(kind = tour) {
   schedule();
 }
 function interrupt() {
+  automaticCamera = !ready;
+  if (ready) {
+    frozenDistance = camera.position.length();
+    viewport.dataset.framing = "manual";
+  }
   exploring = true;
   if (tour === "intro") {
     elapsed = storyAt(elapsed).journeyTime;
@@ -353,6 +464,8 @@ function interrupt() {
   $("status").textContent = "Explore freely · choose a stop to reorient.";
 }
 function choose(index) {
+  automaticCamera = true;
+  skipContinentalContext = true;
   exploring = true;
   if (tour === "intro") rememberIntro();
   tour = "detail";
@@ -381,6 +494,13 @@ function fallback(message) {
   renderer?.dispose();
   routes?.dispose();
   routes = null;
+  cityLabels?.dispose();
+  cityLabels = null;
+  routeDirections?.dispose();
+  routeDirections = null;
+  countryBorder?.dispose();
+  countryBorder = null;
+  $("city-labels").hidden = true;
   archeryMarkers?.dispose();
   archeryMarkers = null;
   updateLayers(tour === "intro" ? storyAt(elapsed) : snapshotAt(elapsed));
@@ -388,22 +508,20 @@ function fallback(message) {
   syncUI();
   document.documentElement.dataset.appReady = "true";
 }
-async function loadTexture() {
+async function loadTexture(url = textureURL, timeout = 10000) {
   let timer;
-  const loading = new THREE.TextureLoader()
-    .loadAsync(textureURL)
-    .then((texture) => {
-      if (disposed || fallbackMode) {
-        texture.dispose();
-        throw new Error("Texture arrived after cancellation");
-      }
-      return texture;
-    });
+  const loading = new THREE.TextureLoader().loadAsync(url).then((texture) => {
+    if (disposed || fallbackMode) {
+      texture.dispose();
+      throw new Error("Texture arrived after cancellation");
+    }
+    return texture;
+  });
   try {
     return await Promise.race([
       loading,
       new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error("Texture timeout")), 10000);
+        timer = setTimeout(() => reject(new Error("Texture timeout")), timeout);
       }),
     ]);
   } finally {
@@ -438,7 +556,7 @@ async function init() {
       );
     });
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
+    camera = new THREE.PerspectiveCamera(38, 1, 0.005, 50);
     camera.position
       .fromArray(unit(locations[stops[0].location]))
       .multiplyScalar(4);
@@ -480,10 +598,34 @@ async function init() {
       syncUI();
       render();
     });
-    const texture = await loadTexture();
+    const [baseTexture, flagTexture] = await Promise.all([
+      loadTexture(),
+      loadTexture(
+        `${import.meta.env.BASE_URL}textures/country-flags.png?v=${__COUNTRY_OVERLAY_VERSION__}`,
+        3000,
+      ).catch(() => null),
+    ]);
+    let texture = baseTexture;
+    if (flagTexture) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(baseTexture.image.width, flagTexture.image.width);
+      canvas.height = Math.max(
+        baseTexture.image.height,
+        flagTexture.image.height,
+      );
+      const context = canvas.getContext("2d");
+      context.drawImage(baseTexture.image, 0, 0, canvas.width, canvas.height);
+      context.drawImage(flagTexture.image, 0, 0, canvas.width, canvas.height);
+      texture = new THREE.CanvasTexture(canvas);
+      baseTexture.dispose();
+      flagTexture.dispose();
+      baseTexture.image = null;
+      flagTexture.image = null;
+      viewport.dataset.countryColors = "ready";
+    } else viewport.dataset.countryColors = "unavailable";
+    resources.push(texture);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
-    resources.push(texture);
     const geometry = new THREE.SphereGeometry(1, 64, 40);
     const material = new THREE.MeshPhongMaterial({
       map: texture,
@@ -493,6 +635,8 @@ async function init() {
     earth = new THREE.Mesh(geometry, material);
     scene.add(earth);
     resources.push(geometry, material);
+    countryBorder = createCountryBorder(scene, geometry);
+    viewport.dataset.countryBorder = "ready";
     const atmosphereMaterial = new THREE.ShaderMaterial({
       transparent: true,
       blending: THREE.AdditiveBlending,
@@ -538,6 +682,8 @@ async function init() {
     resources.push(starGeometry, starMaterial);
     routes = createRoutes(scene);
     archeryMarkers = createArcheryMarkers(scene);
+    cityLabels = createCityLabels($("city-labels"));
+    routeDirections = createRouteDirections($("city-labels"));
     ready = true;
     exploring = motion.matches || interacted || returning;
     state = "interactive";
@@ -546,18 +692,14 @@ async function init() {
     const resize = () => {
       const { width, height } = viewport.getBoundingClientRect();
       camera.aspect = width / Math.max(height, 1);
-      camera.setViewOffset(
-        width,
-        height,
-        width > 650 ? -width * 0.17 : 0,
-        -height * 0.03,
-        width,
-        height,
-      );
-      camera.updateProjectionMatrix();
-      camera.position.normalize().multiplyScalar(radius() * zoomScale);
+      fitIdentityDock();
+      frameProjection();
+      if (!automaticCamera)
+        camera.position.setLength(Math.max(1.06, frozenDistance));
+      present(automaticCamera);
       renderer.setPixelRatio(pixelRatio(width, height));
       renderer.setSize(width, height, false);
+      resizeOverlays();
       controls.update();
       render();
     };
@@ -574,6 +716,9 @@ async function init() {
           ? "Welcome back. Explore the places, or replay the introduction."
           : "";
     } else start("intro");
+    // Settle the opening (or returning-visitor dock) before enabling its transition.
+    // Initialization briefly passes through interactive mode before starting the intro.
+    identityLine.getBoundingClientRect();
     document.documentElement.dataset.appReady = "true";
   } catch (error) {
     if (!disposed)
@@ -606,7 +751,8 @@ on(play, "click", () => {
   if (!ready) return;
   if (state === "cinematic") {
     stop("paused");
-    syncUI();
+    present(false);
+    render();
   } else if (state === "paused" && elapsed < duration()) {
     exploring = false;
     tools.open = false;
@@ -630,13 +776,17 @@ on($("tour-mode"), "click", () => {
   }
 });
 on(tools, "toggle", () => {
+  resizeOverlays();
   experience.dataset.toolsOpen = String(tools.open);
   if (tools.open && presentationPhase() === "explore" && tour === "intro") {
     elapsed = storyAt(elapsed).journeyTime;
     tour = "detail";
     present(false);
     render();
-  } else syncUI();
+  } else {
+    syncUI();
+    render();
+  }
 });
 on(skip, "click", () => {
   interrupt();
@@ -647,6 +797,8 @@ on($("previous"), "click", () => choose(selected - 1));
 on($("next"), "click", () => choose(selected + 1));
 on(stopSelect, "change", () => choose(Number(stopSelect.value)));
 on(progress, "input", () => {
+  automaticCamera = true;
+  skipContinentalContext = true;
   exploring = true;
   interacted = true;
   stop(fallbackMode ? "fallback" : "paused");
@@ -657,14 +809,26 @@ on(progress, "input", () => {
   render();
   if (!fallbackMode) $("status").textContent = "";
 });
-document.querySelectorAll("header a, .continue, .pursuits a").forEach((link) =>
+document
+  .querySelectorAll(
+    "header a, .continue, #pursuits a, .experience-connection a",
+  )
+  .forEach((link) =>
+    on(link, "click", () => {
+      if (tour === "intro") rememberIntro();
+      if (state === "cinematic") {
+        stop();
+        syncUI();
+        render();
+      }
+    }),
+  );
+document.querySelectorAll("a[data-experience]").forEach((link) =>
   on(link, "click", () => {
-    if (tour === "intro") rememberIntro();
-    if (state === "cinematic") {
-      stop();
-      syncUI();
-      render();
-    }
+    const target = $(`experience-${link.dataset.experience}`);
+    target.open = true;
+    target.focus({ preventScroll: true });
+    if (state === "cinematic") interrupt();
   }),
 );
 on(document, "visibilitychange", () => {
@@ -676,12 +840,24 @@ on(document, "visibilitychange", () => {
     schedule();
   }
 });
+on(identityLine, "transitionend", event => {
+  if (event.propertyName !== "transform") return;
+  resizeOverlays();
+  render();
+});
+on(window, "resize", fitIdentityDock);
+document.fonts.ready.then(() => {
+  if (disposed) return;
+  fitIdentityDock();
+  resizeOverlays();
+  render();
+});
 on(motion, "change", () => {
   if (motion.matches && ready) {
     captionAnimation?.cancel();
     exploring = true;
     stop();
-    syncUI();
+    present(false);
     render();
     $("status").textContent =
       "Reduced motion enabled. Automatic camera motion stopped.";
@@ -696,6 +872,9 @@ function dispose() {
   controls?.dispose();
   routes?.dispose();
   archeryMarkers?.dispose();
+  cityLabels?.dispose();
+  routeDirections?.dispose();
+  countryBorder?.dispose();
   captionAnimation?.cancel();
   resources.forEach((r) => r.dispose());
   renderer?.dispose();
@@ -705,5 +884,6 @@ on(window, "pagehide", (event) => {
   if (!event.persisted) dispose();
 });
 if (import.meta.hot) import.meta.hot.dispose(dispose);
+fitIdentityDock();
 present(false);
 init();
