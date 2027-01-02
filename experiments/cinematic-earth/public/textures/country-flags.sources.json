@@ -1,0 +1,32 @@
+{
+  "india": {
+    "source": "https://surveyofindia.gov.in/documents/Outline_of_India.rar",
+    "publisher": "Survey of India, Government of India",
+    "shapefileSHA256": "2dc40d971a82b7793be8a692da60e931ce30e9f05d00a09d7b49e999d4fd5b68",
+    "originalCRS": "LCC_WGS84; original PRJ used for WGS84 reprojection",
+    "verticesRasterized": 630381,
+    "ringsRasterized": 1152,
+    "usage": "https://surveyofindia.gov.in/documents/ibd-vectorformat.pdf",
+    "acknowledgement": "Source: Survey of India, Government of India."
+  },
+  "canada": {
+    "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson",
+    "publisher": "Natural Earth",
+    "licence": "Public domain"
+  },
+  "usa": {
+    "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson",
+    "publisher": "Natural Earth",
+    "licence": "Public domain",
+    "regions": [
+      "Contiguous United States",
+      "Alaska",
+      "Hawaii"
+    ]
+  },
+  "output": {
+    "width": 2048,
+    "height": 1024,
+    "projection": "Equirectangular, WGS84"
+  }
+}

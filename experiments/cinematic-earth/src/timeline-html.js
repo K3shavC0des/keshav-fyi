@@ -1,6 +1,13 @@
 // Build-time only. The JSON is a deliberately limited local-review data set,
 // never an import of internal LIFE_TIMELINE or other private documentation.
-export function timelineHTML(data, story, archery, technology) {
+import { connectionForChapter } from "./connections.js";
+export function timelineHTML(
+  data,
+  story,
+  archery,
+  technology,
+  experiences,
+) {
   const escape = (value) =>
     String(value).replace(
       /[&<>"']/g,
@@ -14,8 +21,14 @@ export function timelineHTML(data, story, archery, technology) {
         })[c],
     );
   const describe = (stop) =>
-    `${stop.dateLabel} · ${data.locations[stop.location].name}`;
+    `${stop.dateLabel} · ${data.locations[stop.location].name}, ${data.locations[stop.location].country}`;
   return {
+    experiences: experiences.connections
+      .map(
+        (item, i) =>
+          `<details class="experience-connection" id="experience-${escape(item.id)}" tabindex="-1"${i === 0 ? " open" : ""}><summary><span>${escape(item.title)}</span><small>${escape(item.summary)}</small></summary><div><p><span class="connection-label">Experience</span>${escape(item.experience)}</p><p><span class="connection-label">In practice</span>${escape(item.practice)}</p><nav aria-label="${escape(item.title)} evidence">${item.links.map((link) => `<a href="${escape(link.href)}">${escape(link.label)} ↗</a>`).join("")}</nav></div></details>`,
+      )
+      .join(""),
     technology: technology.moments
       .map(
         (m) =>
@@ -34,7 +47,7 @@ export function timelineHTML(data, story, archery, technology) {
     chapters: story.chapters
       .map(
         (c) =>
-          `<li><span>${escape(c.period)} · ${escape(c.title)}</span><p>${escape(c.copy)}</p></li>`,
+          `<li><span>${escape(c.period)} · ${escape(c.title)}</span><p>${escape(c.copy)}</p><a data-experience="${escape(connectionForChapter(c))}" href="#experience-${escape(connectionForChapter(c))}">Explore the connection ↗</a></li>`,
       )
       .join(""),
     options: data.stops

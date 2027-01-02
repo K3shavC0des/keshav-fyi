@@ -62,7 +62,11 @@ test("journey completes after seeking, and pause/resume/replay/skip work", async
   await expect(page.locator("#mode")).toHaveText("Explore freely", {
     timeout: 18000,
   });
-  expect(await earthWidth(page)).toBeLessThan(closeEarthWidth * 0.95);
+  await expect(page.locator("#viewport")).toHaveAttribute(
+    "data-framing",
+    "destination-region",
+  );
+  expect(await earthWidth(page)).toBeGreaterThanOrEqual(closeEarthWidth * 0.95);
   await expect(page.locator("#view-name")).toHaveText("Kingston");
   expect(await page.locator("#progress").inputValue()).toBe("1");
   await page
@@ -92,7 +96,7 @@ test("drag cancels cinematic ownership; keyboard and regional views work", async
   await page.keyboard.press("ArrowRight");
   expect(Buffer.compare(before, await canvas.screenshot())).not.toBe(0);
   await explore(page, true);
-  await page.locator("#stop-select").selectOption("11");
+  await page.locator("#stop-select").selectOption("12");
   await expect(page.locator("#view-name")).toHaveText("Kingston");
   await page.locator("#stop-select").selectOption("0");
   await expect(page.locator("#view-name")).toContainText("Patna");
@@ -186,7 +190,7 @@ test("no JavaScript retains navigation and static Earth", async ({
   await expect(page.locator("#status")).toContainText("Static Earth ready");
   await expect(page.locator("#play")).toBeDisabled();
   await page.locator("#journey-text summary").click();
-  await expect(page.locator("#journey-text li")).toHaveCount(12);
+  await expect(page.locator("#journey-text li")).toHaveCount(13);
   await context.close();
 });
 
@@ -343,7 +347,7 @@ test("full-screen scene offers a working path to pursuits without rotating or wa
   await page.locator(".continue").click();
   await expect(page.locator("#pursuits")).toBeFocused();
   await expect(
-    page.getByRole("link", { name: /01 Software engineering/ }),
+    page.getByRole("link", { name: /^Software Engineering/ }),
   ).toBeInViewport();
   await expect(page.getByRole("link", { name: /^Portfolio/ })).toBeInViewport();
   await expect(page.getByRole("link", { name: /^Resume/ })).toBeInViewport();
@@ -357,6 +361,7 @@ test("every stop is selectable; previous/next and backward seek retain chronolog
   await explore(page, true);
   const cities = [
     "Patna",
+    "Pune",
     "Atlanta",
     "Pune",
     "Atlanta",
@@ -375,7 +380,7 @@ test("every stop is selectable; previous/next and backward seek retain chronolog
   for (let i = 0; i < cities.length; i++) {
     await page.locator("#stop-select").selectOption(String(i));
     await expect(page.locator("#view-name")).toContainText(cities[i]);
-    await expect(page.locator("#stop-count")).toHaveText(`${i + 1} / 12`);
+    await expect(page.locator("#stop-count")).toHaveText(`${i + 1} / 13`);
   }
   await expect(page.getByRole("button", { name: "Next stop" })).toBeDisabled();
   await page.getByRole("button", { name: "Previous stop" }).click();
@@ -395,10 +400,10 @@ test("WebGL failure still offers the complete readable timeline and working stop
   await page.goto("/");
   await expect(page.locator("#status")).toContainText("unavailable");
   await explore(page, true);
-  await page.locator("#stop-select").selectOption("11");
+  await page.locator("#stop-select").selectOption("12");
   await expect(page.locator("#view-name")).toHaveText("Kingston");
   await page.locator("#journey-text summary").click();
-  await expect(page.locator("#journey-text li")).toHaveCount(12);
+  await expect(page.locator("#journey-text li")).toHaveCount(13);
   await expect(page.locator("#journey-text")).toContainText("Patna, Bihar");
 });
 
@@ -509,12 +514,12 @@ test("all eight chapters remain readable without JavaScript", async ({
 const globePixels = (page) =>
   page.locator("canvas").evaluate((c) => {
     const gl = c.getContext("webgl2"),
-      data = new Uint8Array(48 * 48 * 4);
+      data = new Uint8Array(c.width * c.height * 4);
     gl.readPixels(
-      Math.floor(c.width * 0.5) - 24,
-      Math.floor(c.height * 0.47) - 24,
-      48,
-      48,
+      0,
+      0,
+      c.width,
+      c.height,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
       data,
@@ -541,7 +546,7 @@ test("archery and place layers are independent and do not draw sport before 2019
   );
   await page.getByRole("button", { name: "Archery", exact: true }).click();
   await explore(page, true);
-  await page.locator("#stop-select").selectOption("9");
+  await page.locator("#stop-select").selectOption("10");
   await page.getByRole("button", { name: "Places", exact: true }).click();
   const withSport = await globePixels(page);
   await page.getByRole("button", { name: "Archery", exact: true }).click();
@@ -561,11 +566,11 @@ test("archery status follows pause/resumption and remains correct after backward
   await ready(page);
   await explore(page, true);
   for (const [stop, phase] of [
-    ["7", "not-started"],
-    ["8", "pause"],
-    ["9", "resumption"],
-    ["10", "connection"],
-    ["11", "continuation"],
+    ["8", "not-started"],
+    ["9", "pause"],
+    ["10", "resumption"],
+    ["11", "connection"],
+    ["12", "continuation"],
     ["0", "not-started"],
   ]) {
     await page.locator("#stop-select").selectOption(stop);
@@ -615,27 +620,50 @@ test("archery timeline remains complete without WebGL or JavaScript", async ({
   await context.close();
 });
 
-test("technology trail stays outside the intro and opens four project milestones on phones", async ({ page }) => {
+test("technology trail stays outside the intro and opens four project milestones on phones", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page);
   await expect(page.locator("#technology-trail-link")).toBeHidden();
   await explore(page);
-  await expect(page.locator("#technology-text")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#technology-text")).not.toHaveAttribute(
+    "open",
+    "",
+  );
   await page.locator("#technology-trail-link").click();
   await expect(page.locator("#technology-text")).toHaveAttribute("open", "");
   await expect(page.locator("#technology-text")).toBeFocused();
   await expect(page.locator("#technology-text li")).toHaveCount(4);
   await expect(page.locator("#technology-text")).toContainText("remotely");
-  expect(await page.locator("#technology-text li").evaluateAll((items) => items.map((item) => item.dataset.project))).toEqual(["swipehire", "straight", "qstudy", "sarview"]);
-  await expect(page.locator("#technology-text li").first()).toContainText("June–July 2025");
-  await expect(page.locator("#technology-text a").first()).toHaveAttribute("href", "https://portfolio.keshav.fyi/projects.html#swipehire");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const top = await page.locator("#technology-text").evaluate((el) => el.getBoundingClientRect().top);
+  expect(
+    await page
+      .locator("#technology-text li")
+      .evaluateAll((items) => items.map((item) => item.dataset.project)),
+  ).toEqual(["swipehire", "straight", "qstudy", "sarview"]);
+  await expect(page.locator("#technology-text li").first()).toContainText(
+    "June–July 2025",
+  );
+  await expect(page.locator("#technology-text a").first()).toHaveAttribute(
+    "href",
+    "https://portfolio.keshav.fyi/projects.html#swipehire",
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  const top = await page
+    .locator("#technology-text")
+    .evaluate((el) => el.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(90);
   await expect(page.locator("#mode")).toHaveText("Explore freely");
 });
 
-test("technology evidence remains readable without WebGL and without JavaScript", async ({ page, browser }) => {
+test("technology evidence remains readable without WebGL and without JavaScript", async ({
+  page,
+  browser,
+}) => {
   await page.route("**/textures/earth.jpg", (route) => route.abort());
   await page.goto("/");
   await expect(page.locator("#status")).toContainText("unavailable");

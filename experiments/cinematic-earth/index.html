@@ -18,6 +18,7 @@
     <title>Keshav · Cinematic Earth preview</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/homepage-cards.css" />
   </head>
   <body>
     <a class="skip-link" href="#journey">Skip to Earth controls</a>
@@ -36,6 +37,9 @@
             >Resume <span aria-hidden="true">↗</span></a
           >
         </nav>
+        <p class="eyebrow identity-line">
+          <span></span> KESHAV KUMAR · COMPUTING AT QUEEN’S
+        </p>
       </header>
       <main>
         <section
@@ -57,22 +61,18 @@
             <div id="viewport"></div>
           </div>
           <div class="scene-shade" aria-hidden="true"></div>
+          <div id="city-labels" class="city-labels" aria-hidden="true"></div>
           <div class="intro">
-            <p class="eyebrow">
-              <span></span> KESHAV KUMAR · COMPUTING AT QUEEN’S
-            </p>
             <div class="opening-heading">
               <h1 id="headline">
-                One World.<br /><span
-                  >Many Ways to<br class="desktop-break" />
-                  Understand It.</span
-                >
+                One World. <span>Many Ways to Understand It.</span>
               </h1>
               <p class="lede">
                 A connected journey through places,<br class="desktop-break" />
                 perspectives and possibilities.
               </p>
             </div>
+            <span id="identity-slot" aria-hidden="true"></span>
           </div>
           <div class="earth-panel" id="journey" tabindex="-1">
             <div id="explore-summary">
@@ -167,7 +167,7 @@
                     disabled
                     aria-label="Play detailed journey"
                   >
-                    Full journey · 46s
+                    Full journey
                   </button>
                   <input
                     id="progress"
@@ -194,7 +194,7 @@
                     <select id="stop-select" disabled>
                       <!-- JOURNEY_OPTIONS -->
                     </select>
-                    <span id="stop-count" aria-hidden="true">1 / 12</span>
+                    <span id="stop-count" aria-hidden="true">1 / <!-- JOURNEY_COUNT --></span>
                     <button
                       id="next"
                       type="button"
@@ -211,6 +211,12 @@
                   >
                     Archery begins in 2019.
                   </p>
+                  <a
+                    id="connection-link"
+                    data-experience="curiosity"
+                    href="#experience-curiosity"
+                    >Explore the experience behind this stop ↓</a
+                  >
                 </div>
               </details>
             </div>
@@ -236,25 +242,17 @@
             >EARTH / A STUDY IN PERSPECTIVE</span
           >
         </section>
+        <!-- HOMEPAGE_HIGHLIGHTS -->
         <section
-          class="pursuits"
-          id="pursuits"
-          aria-label="Professional pursuits"
-          tabindex="-1"
+          class="experience-evidence"
+          aria-labelledby="experience-heading"
         >
-          <p>Three pursuits.<br /><span>One connected journey.</span></p>
-          <a href="https://portfolio.keshav.fyi/projects.html"
-            ><span class="pursuit-number">01</span> Software engineering
-            <span aria-hidden="true">↗</span></a
-          >
-          <a href="https://portfolio.keshav.fyi/research.html"
-            ><span class="pursuit-number">02</span> AI &amp; ML research
-            <span aria-hidden="true">↗</span></a
-          >
-          <a href="https://portfolio.keshav.fyi/archery.html"
-            ><span class="pursuit-number">03</span> Competitive archery
-            <span aria-hidden="true">↗</span></a
-          >
+          <h2 id="experience-heading">The experiences behind the work.</h2>
+          <p class="experience-introduction">
+            Explore the connections between places, decisions and practical
+            work.
+          </p>
+          <!-- EXPERIENCE_CONNECTIONS -->
         </section>
         <details
           class="journey-text archery-trail"
@@ -277,7 +275,11 @@
             >Explore the archery portfolio <span aria-hidden="true">↗</span></a
           >
         </details>
-        <details class="journey-text technology-trail" id="technology-text" tabindex="-1">
+        <details
+          class="journey-text technology-trail"
+          id="technology-text"
+          tabindex="-1"
+        >
           <summary>Follow the technology &amp; research trail</summary>
           <p>
             Applications, computer vision and satellite data. A few projects
@@ -286,7 +288,9 @@
           <ol class="technology-line">
             <!-- TECHNOLOGY_MOMENTS -->
           </ol>
-          <p class="technology-continuation">The work continues alongside computing at Queen’s.</p>
+          <p class="technology-continuation">
+            The work continues alongside computing at Queen’s.
+          </p>
         </details>
         <details class="journey-text" id="story-text">
           <summary>Read the eight chapters</summary>

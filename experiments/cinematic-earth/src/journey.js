@@ -1,6 +1,11 @@
 import data from "./data/journey.json" with { type: "json" };
 import { unit, greatCircle, angularDistance } from "./geo.js";
 export const { locations, stops } = data;
+export function stopIndex(id) {
+  const index = stops.findIndex(stop => stop.id === id);
+  if (index < 0) throw new Error(`Unknown journey stop: ${id}`);
+  return index;
+}
 export function ease(t) {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
